@@ -183,10 +183,10 @@ function renderList() {
 
     let actions = '';
     if (currentTab === 'available') {
-      actions = `<button class="btn-sm btn-green" onclick="claimRequest('${r.id}')">Взять заказ →</button>`;
+      actions = `<button class="btn-sm btn-green" onclick="claimRequest('${r.id}', this)">Взять в работу →</button>`;
     } else if (currentTab === 'mine') {
-      if (r.status === 'assigned') actions = `<button class="btn-sm btn-blue" onclick="updateStatus('${r.id}','inprogress')">Начать работу</button>`;
-      if (r.status === 'inprogress') actions = `<button class="btn-sm btn-green" onclick="updateStatus('${r.id}','done')">Завершить ✓</button>`;
+      if (r.status === 'assigned') actions = `<button class="btn-sm btn-blue" onclick="updateStatus('${r.id}','inprogress', this)">Начать работу</button>`;
+      if (r.status === 'inprogress') actions = `<button class="btn-sm btn-green" onclick="updateStatus('${r.id}','done', this)">Готово ✓</button>`;
     }
 
     return `<div class="req-card">
@@ -208,17 +208,31 @@ function renderList() {
   }).join('');
 }
 
-async function claimRequest(id) {
-  const { error } = await sb.from('requests').update({ master_id: currentUser.id, status: 'assigned' }).eq('id', id);
-  if (error) { alert('Ошибка: ' + error.message); return; }
-  loadRequests();
+async function claimRequest(id, btn) {
+  if (btn) { btn.disabled = true; btn.textContent = 'Беру в работу…'; }
+  const { data, error } = await sb
+    .from('requests')
+    .update({ master_id: currentUser.id, status: 'inprogress' })
+    .eq('id', id)
+    .eq('status', 'received')
+    .is('master_id', null)
+    .select();
+  if (error) { alert('Ошибка: ' + error.message); if (btn) { btn.disabled = false; btn.textContent = 'Взять в работу →'; } return; }
+  if (!data || data.length === 0) {
+    alert('Эту заявку уже взял другой мастер');
+    if (btn) { btn.disabled = false; btn.textContent = 'Взять в работу →'; }
+    await loadRequests();
+    return;
+  }
+  await loadRequests();
   switchTab('mine');
 }
 
-async function updateStatus(id, status) {
+async function updateStatus(id, status, btn) {
+  if (btn) btn.disabled = true;
   const { error } = await sb.from('requests').update({ status }).eq('id', id);
-  if (error) { alert('Ошибка: ' + error.message); return; }
-  loadRequests();
+  if (error) { alert('Ошибка: ' + error.message); if (btn) btn.disabled = false; return; }
+  await loadRequests();
 }
 </script>
 </body>
