@@ -249,9 +249,11 @@ async function bid(id, minBid) {
   await refresh();
 }
 
+let started = false;
 sb.auth.onAuthStateChange((event, session) => {
   const newUser = session?.user || null;
-  if (newUser?.id === user?.id && event !== 'SIGNED_IN') return;
+  if (started && newUser?.id === user?.id) return;  // обновление токена — не перерисовываем
+  started = true;
   user = newUser;
   setTimeout(init, 0);
 });
