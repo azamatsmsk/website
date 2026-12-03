@@ -30,6 +30,10 @@ button:hover{opacity:.9}
 select{background:var(--gray);color:var(--white);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.5rem .8rem;font-size:.82rem}
 .logout{float:right;background:none;border:1px solid rgba(255,255,255,.15);width:auto;padding:.5rem 1rem;font-size:.7rem}
 .empty{text-align:center;color:var(--muted);padding:3rem}
+.sec{font-family:var(--font-head);font-size:.95rem;margin:2.5rem 0 1rem}
+.small-btn{width:auto;padding:.5rem .8rem;font-size:.65rem;margin-left:.3rem}
+.gray-btn{background:var(--gray)}
+.lot-ph{width:48px;height:48px;object-fit:cover;border-radius:6px;margin-right:.3rem}
 </style>
 </head>
 <body>
@@ -47,7 +51,12 @@ select{background:var(--gray);color:var(--white);border:1px solid rgba(255,255,2
 
   <div id="panel">
     <button class="logout" onclick="logout()">Выйти</button>
+    <div class="sec">🔧 Заявки на ремонт</div>
     <div id="list"></div>
+    <div class="sec">💰 Скупщики (подписки)</div>
+    <div id="buyers"></div>
+    <div class="sec">📱 Аукционы б/у телефонов</div>
+    <div id="lots"></div>
   </div>
 </div>
 
@@ -55,7 +64,7 @@ select{background:var(--gray);color:var(--white);border:1px solid rgba(255,255,2
 const sb = supabase.createClient('https://exmwkutxjyrwqzhxtjba.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV4bXdrdXR4anlyd3F6aHh0amJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAyODM0OTMsImV4cCI6MjA5NTg1OTQ5M30.t0HWpU4Zyqq4PamrvKxp9ultAlvXKp33pub0hWBwlBA');
 
 sb.auth.onAuthStateChange((e, session) => {
-  if (session) { document.getElementById('login-box').style.display='none'; document.getElementById('panel').style.display='block'; loadRequests(); }
+  if (session) { document.getElementById('login-box').style.display='none'; document.getElementById('panel').style.display='block'; setTimeout(() => { loadRequests(); loadBuyers(); loadLots(); }, 0); }
   else { document.getElementById('login-box').style.display='block'; document.getElementById('panel').style.display='none'; }
 });
 
@@ -89,6 +98,73 @@ async function loadRequests() {
         <option value="done" ${r.status==='done'?'selected':''}>Готово</option>
       </select>
     </div>`).join('');
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PHOTO = p => 'https://exmwkutxjyrwqzhxtjba.supabase.co/storage/v1/object/public/tradein-photos/' + encodeURI(p);
+
+async function loadBuyers() {
+  const el = document.getElementById('buyers');
+  const { data, error } = await sb.from('buyers').select('*').order('created_at', { ascending: false });
+  if (error) { el.innerHTML = '<p style="color:#f87171">Ошибка: ' + esc(error.message) + '</p>'; return; }
+  if (!data.length) { el.innerHTML = '<div class="empty">Скупщиков пока нет. Они регистрируются на странице buyer.html</div>'; return; }
+  el.innerHTML = data.map(b => {
+    const active = !b.blocked && b.subscription_until && new Date(b.subscription_until) > new Date();
+    return `<div class="req-card">
+      <div>
+        <div class="req-device">${esc(b.name)} ${b.company ? '· ' + esc(b.company) : ''}</div>
+        <div class="req-issue">${esc(b.phone)}</div>
+        <div class="req-date" style="color:${active ? 'var(--green)' : '#f87171'}">${b.blocked ? 'Заблокирован' : active ? 'Подписка до ' + new Date(b.subscription_until).toLocaleDateString('ru-KZ') : 'Нет подписки'}</div>
+      </div>
+      <div>
+        <button class="small-btn" onclick="extendSub('${b.user_id}', '${b.subscription_until || ''}')">+30 дней</button>
+        <button class="small-btn gray-btn" onclick="setBuyer('${b.user_id}', {subscription_until: null})">Отключить</button>
+        <button class="small-btn gray-btn" onclick="setBuyer('${b.user_id}', {blocked: ${!b.blocked}})">${b.blocked ? 'Разблок.' : 'Блок'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+async function extendSub(id, until) {
+  const base = until && new Date(until) > new Date() ? new Date(until) : new Date();
+  base.setDate(base.getDate() + 30);
+  await setBuyer(id, { subscription_until: base.toISOString() });
+}
+async function setBuyer(id, patch) {
+  const { error } = await sb.from('buyers').update(patch).eq('user_id', id);
+  if (error) alert('Ошибка: ' + error.message);
+  loadBuyers();
+}
+
+async function loadLots() {
+  const el = document.getElementById('lots');
+  const [{ data, error }, { data: bids }, { data: buyers }] = await Promise.all([
+    sb.from('tradein_requests').select('*').order('created_at', { ascending: false }).limit(100),
+    sb.from('tradein_bids').select('*').order('amount', { ascending: false }),
+    sb.from('buyers').select('user_id,name,phone')
+  ]);
+  if (error) { el.innerHTML = '<p style="color:#f87171">Ошибка: ' + esc(error.message) + '</p>'; return; }
+  if (!data.length) { el.innerHTML = '<div class="empty">Лотов пока нет</div>'; return; }
+  const bname = Object.fromEntries((buyers || []).map(b => [b.user_id, b.name + ' (' + b.phone + ')']));
+  el.innerHTML = data.map(r => {
+    const rb = (bids || []).filter(b => b.request_id === r.id);
+    const top = rb[0];
+    const live = r.status === 'auction' && new Date(r.auction_ends_at) > new Date();
+    return `<div class="req-card">
+      <div>
+        <div>${(r.photos || []).slice(0, 4).map(p => `<a href="${PHOTO(p)}" target="_blank"><img class="lot-ph" src="${PHOTO(p)}"></a>`).join('')}</div>
+        <div class="req-device">${esc(r.device)} · ${esc(r.condition || '')}</div>
+        <div class="req-issue">Клиент: ${esc(r.name)}, ${esc(r.phone)}, ${esc(r.address || '')}</div>
+        <div class="req-issue">${top ? 'Лучшая ставка: ' + Number(top.amount).toLocaleString('ru-KZ') + ' ₸ — ' + esc(bname[top.buyer_id] || '') + ' · ставок: ' + rb.length : 'Ставок нет'}</div>
+        <div class="req-date">${live ? '● Идёт до ' : r.status === 'closed' ? 'Закрыт · ' : 'Завершён · '}${r.auction_ends_at ? new Date(r.auction_ends_at).toLocaleString('ru-KZ') : ''}</div>
+      </div>
+      ${r.status !== 'closed' ? `<button class="small-btn gray-btn" onclick="closeLot('${r.id}')">Снять / закрыть</button>` : ''}
+    </div>`;
+  }).join('');
+}
+async function closeLot(id) {
+  if (!confirm('Закрыть лот? Победитель перестанет видеть контакты клиента.')) return;
+  await sb.from('tradein_requests').update({ status: 'closed' }).eq('id', id);
+  loadLots();
 }
 
 async function updateStatus(id, status) {

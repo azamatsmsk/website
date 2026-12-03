@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Аукцион вашего телефона — Тез-Тез Жөнде</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0e0e10;--accent:#ff3d3d;--white:#f8f5f0;--card:#16161a;--muted:#888;--green:#22c55e;--font-head:'Unbounded',sans-serif;--font-body:'Mulish',sans-serif}
+body{background:var(--black);color:var(--white);font-family:var(--font-body);min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:2.5rem 1.2rem}
+.logo{font-family:var(--font-head);font-weight:900;font-size:1.2rem;margin-bottom:1.5rem}
+.logo a{color:inherit;text-decoration:none}.logo span{color:var(--accent)}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.6rem}
+h1{font-family:var(--font-head);font-size:1.2rem;margin-bottom:.3rem}
+.muted{color:var(--muted);font-size:.85rem}
+.photos{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.photos img{width:90px;height:90px;object-fit:cover;border-radius:10px}
+.big{font-family:var(--font-head);font-size:2rem;font-weight:900;color:var(--green);margin:.4rem 0}
+.row{display:flex;justify-content:space-between;padding:.7rem 0;border-top:1px solid rgba(255,255,255,.06);font-size:.9rem}
+.badge{display:inline-block;padding:.3rem .7rem;border-radius:99px;font-size:.75rem;font-weight:700;background:rgba(255,61,61,.15);color:var(--accent)}
+.badge.ok{background:rgba(34,197,94,.15);color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><a href="/">Тез-Тез <span>Жөнде</span></a></div>
+  <div class="card" id="box"><p class="muted">Загрузка...</p></div>
+  <p class="muted" style="margin-top:1rem">Страница обновляется автоматически. Вопросы: <a href="https://wa.me/77072950865" style="color:var(--accent)">WhatsApp</a></p>
+</div>
+<script>
+const SUPABASE_URL = 'https://exmwkutxjyrwqzhxtjba.supabase.co';
+const sb = supabase.createClient(SUPABASE_URL, 'sb_publishable_1MB5-b5BJAlK_XdoMLkZMA_0W-gC4sy');
+const id = new URLSearchParams(location.search).get('id');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n).toLocaleString('ru-KZ') + ' ₸';
+const photoUrl = p => `${SUPABASE_URL}/storage/v1/object/public/tradein-photos/${p}`;
+let lot = null;
+
+function left(ms) {
+  if (ms <= 0) return '0:00';
+  const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+  return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(s).padStart(2,'0');
+}
+
+function render() {
+  const box = document.getElementById('box');
+  if (!lot) { box.innerHTML = '<p>Лот не найден. Проверьте ссылку.</p>'; return; }
+  const ms = new Date(lot.auction_ends_at) - Date.now();
+  const live = lot.status === 'auction' && ms > 0;
+  let statusHtml;
+  if (live) statusHtml = `<span class="badge">● Идёт аукцион · осталось ${left(ms)}</span>`;
+  else if (lot.bids_count > 0) statusHtml = `<span class="badge ok">✓ Аукцион завершён — покупатель скоро свяжется с вами</span>`;
+  else statusHtml = `<span class="badge">Аукцион завершён без ставок — мы свяжемся с вами</span>`;
+  box.innerHTML = `
+    <h1>${esc(lot.device)}</h1>
+    <div class="muted">${esc(lot.condition)}</div>
+    <div class="photos">${(lot.photos||[]).map(p => `<img src="${photoUrl(esc(p))}" alt="">`).join('')}</div>
+    ${statusHtml}
+    <div style="margin-top:1.2rem" class="muted">${live ? 'Текущая лучшая цена' : 'Итоговая цена'}</div>
+    <div class="big">${lot.top_bid ? money(lot.top_bid) : '—'}</div>
+    <div class="row"><span class="muted">Ставок</span><span>${lot.bids_count}</span></div>
+    <div class="row"><span class="muted">Предварительная оценка</span><span>${esc(lot.estimate || '—')}</span></div>
+    <div class="row"><span class="muted">Окончание</span><span>${new Date(lot.auction_ends_at).toLocaleString('ru-KZ')}</span></div>`;
+}
+
+async function load() {
+  if (!id) { lot = null; return render(); }
+  const { data } = await sb.rpc('get_lot_status', { p_id: id });
+  lot = data && data[0] || null;
+  render();
+}
+load();
+setInterval(load, 15000);
+setInterval(() => lot && lot.status === 'auction' && render(), 1000);
+</script>
+</body>
+</html>

@@ -288,6 +288,9 @@ section{padding:5rem 5vw}
 .condition-btn.active{background:var(--red-light);border-color:var(--red);color:var(--red)}
 .estimate-box{background:var(--green-light);border:1.5px solid rgba(46,125,50,.2);border-radius:var(--radius-sm);padding:1.2rem;margin-top:1rem;display:none}
 .estimate-box.show{display:block}
+.ti-photos{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.ti-photos img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+.ti-lot-link{display:block;margin-top:.6rem;font-weight:700;color:var(--red);word-break:break-all}
 .estimate-label{font-size:.75rem;color:var(--green);margin-bottom:.3rem;font-weight:600}
 .estimate-val{font-family:var(--font-head);font-size:1.5rem;font-weight:900;color:var(--green)}
 
@@ -470,6 +473,7 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
     <li><a href="#tradein">Сдать телефон</a></li>
     <li><a href="#faq">FAQ</a></li><li><a href="#contact">Контакты</a></li>
     <li><a href="master.html" style="color:var(--accent)">Мастерам 🔧</a></li>
+    <li><a href="buyer.html">Скупщикам 💰</a></li>
   </ul>
   <div class="nav-right">
     <div id="nav-guest" style="display:flex;gap:.6rem;align-items:center">
@@ -892,11 +896,11 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
         </div>
         <div class="ts-item">
           <div class="ts-num">2</div>
-          <div class="ts-text"><h4>Оставьте заявку</h4><p>Укажем удобное время и адрес — приедем сами или примем в офисе.</p></div>
+          <div class="ts-text"><h4>Загрузите фото — начнётся аукцион</h4><p>Наши проверенные скупщики 3 часа соревнуются за ваш телефон. Вы видите, как растёт цена.</p></div>
         </div>
         <div class="ts-item">
           <div class="ts-num">3</div>
-          <div class="ts-text"><h4>Получите деньги</h4><p>Точную сумму назовём при осмотре, оплата сразу наличными или Kaspi переводом.</p></div>
+          <div class="ts-text"><h4>Получите деньги</h4><p>Победитель аукциона свяжется с вами, осмотрит телефон и заплатит наличными или Kaspi.</p></div>
         </div>
       </div>
 
@@ -958,11 +962,18 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
         <div class="form-group"><label>Ваше имя</label><input type="text" id="ti-name" placeholder="Алия"/></div>
         <div class="form-group"><label>Телефон</label><input type="tel" id="ti-phone" placeholder="+7 700 000-00-00"/></div>
       </div>
+      <div class="form-group"><label>Адрес / район</label><input type="text" id="ti-address" placeholder="Астана, Есильский район"/></div>
       <div class="form-group"><label>Комментарий</label><textarea id="ti-comment" placeholder="Объём памяти, год покупки, дефекты..."></textarea></div>
+      <div class="form-group">
+        <label>Фото телефона (до 6 шт.)</label>
+        <input type="file" id="ti-photos" accept="image/*" multiple onchange="previewTiPhotos()"/>
+        <div class="ti-photos" id="ti-photos-preview"></div>
+        <p style="font-size:.74rem;color:var(--muted);margin-top:.4rem">Ваше имя и телефон увидит только скупщик, выигравший аукцион.</p>
+      </div>
 
       <div class="auth-error" id="ti-error"></div>
       <div class="auth-success" id="ti-success"></div>
-      <button class="btn btn-primary btn-full" onclick="submitTradeIn()" id="btn-ti">Оставить заявку на сдачу →</button>
+      <button class="btn btn-primary btn-full" onclick="submitTradeIn()" id="btn-ti">Запустить аукцион →</button>
     </div>
   </div>
 </section>
@@ -1665,12 +1676,36 @@ function updateEstimate() {
   box.classList.add('show');
 }
 
+function previewTiPhotos() {
+  const files = Array.from(document.getElementById('ti-photos').files).slice(0, 6);
+  document.getElementById('ti-photos-preview').innerHTML =
+    files.map(f => `<img src="${URL.createObjectURL(f)}" alt="">`).join('');
+}
+
+// Сжимаем фото в браузере до ~1600px JPEG, чтобы быстро загружались
+function compressImage(file) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => resolve(b || file), 'image/jpeg', 0.82);
+    };
+    img.onerror = () => resolve(file);
+    img.src = URL.createObjectURL(file);
+  });
+}
+
 async function submitTradeIn() {
   const select = document.getElementById('ti-device');
   const device = select.value;
   const name = document.getElementById('ti-name').value.trim();
   const phone = document.getElementById('ti-phone').value.trim();
+  const address = document.getElementById('ti-address').value.trim();
   const comment = document.getElementById('ti-comment').value.trim();
+  const files = Array.from(document.getElementById('ti-photos').files).slice(0, 6);
   const errEl = document.getElementById('ti-error');
   const sucEl = document.getElementById('ti-success');
   errEl.classList.remove('show'); sucEl.classList.remove('show');
@@ -1680,36 +1715,51 @@ async function submitTradeIn() {
     errEl.classList.add('show');
     return;
   }
-
-  const opt = select.options[select.selectedIndex];
-  const min = Math.round(parseInt(opt.dataset.min) * tiSelectedMult / 1000) * 1000;
-  const max = Math.round(parseInt(opt.dataset.max) * tiSelectedMult / 1000) * 1000;
-  const estimate = min.toLocaleString('ru-KZ') + ' – ' + max.toLocaleString('ru-KZ') + ' ₸';
-
-  const btn = document.getElementById('btn-ti');
-  btn.innerHTML = '<span class="loading-spinner"></span>Отправляем...';
-  btn.disabled = true;
-
-  const { error } = await sb.from('tradein_requests').insert({
-    device, name, phone, comment,
-    estimate,
-    user_id: currentUser ? currentUser.id : null
-  });
-
-  btn.innerHTML = 'Оставить заявку на сдачу →';
-  btn.disabled = false;
-
-  if (error) {
-    errEl.textContent = 'Ошибка отправки. Попробуйте позвонить нам напрямую.';
+  if (files.length === 0) {
+    errEl.textContent = 'Добавьте хотя бы одно фото телефона — без фото скупщики не делают ставки';
     errEl.classList.add('show');
     return;
   }
 
-  sucEl.textContent = '✅ Заявка отправлена! Перезвоним для согласования времени осмотра.';
-  sucEl.classList.add('show');
-  document.getElementById('ti-name').value = '';
-  document.getElementById('ti-phone').value = '';
-  document.getElementById('ti-comment').value = '';
+  const opt = select.options[select.selectedIndex];
+  const min = Math.round(parseInt(opt.dataset.min) * tiSelectedMult / 1000) * 1000;
+  const max = Math.round(parseInt(opt.dataset.max) * tiSelectedMult / 1000) * 1000;
+  const condition = document.querySelector('.condition-btn.active')?.textContent.trim() || '';
+
+  const btn = document.getElementById('btn-ti');
+  btn.disabled = true;
+  try {
+    const folder = crypto.randomUUID();
+    const paths = [];
+    for (let i = 0; i < files.length; i++) {
+      btn.innerHTML = `<span class="loading-spinner"></span>Загружаем фото ${i + 1}/${files.length}...`;
+      const blob = await compressImage(files[i]);
+      const path = `${folder}/${i}.jpg`;
+      const { error: upErr } = await sb.storage.from('tradein-photos').upload(path, blob, { contentType: 'image/jpeg' });
+      if (upErr) throw new Error('Не удалось загрузить фото');
+      paths.push(path);
+    }
+    btn.innerHTML = '<span class="loading-spinner"></span>Запускаем аукцион...';
+    const { data: lotId, error } = await sb.rpc('create_tradein', {
+      p_device: device, p_condition: condition, p_name: name, p_phone: phone,
+      p_address: address, p_comment: comment, p_estimate_min: min, p_estimate_max: max, p_photos: paths
+    });
+    if (error) throw new Error(error.message);
+
+    const link = location.origin + '/lot.html?id=' + lotId;
+    try { localStorage.setItem('my_lots', JSON.stringify([lotId, ...JSON.parse(localStorage.getItem('my_lots') || '[]')].slice(0, 20))); } catch (e) {}
+    sucEl.innerHTML = '✅ Аукцион запущен на 3 часа! Сохраните ссылку — по ней видно текущую цену:' +
+      `<a class="ti-lot-link" href="${link}">${link}</a>`;
+    sucEl.classList.add('show');
+    ['ti-name','ti-phone','ti-address','ti-comment','ti-photos'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('ti-photos-preview').innerHTML = '';
+  } catch (e) {
+    errEl.textContent = 'Ошибка: ' + e.message + '. Попробуйте ещё раз или позвоните нам.';
+    errEl.classList.add('show');
+  } finally {
+    btn.innerHTML = 'Запустить аукцион →';
+    btn.disabled = false;
+  }
 }
 
 // ─── CONTACT FORM ───
