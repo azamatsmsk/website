@@ -1778,11 +1778,11 @@ async function submitForm() {
   const btn = document.querySelector('#form-wrap .btn-primary');
   if (btn) { btn.disabled = true; btn.textContent = 'Отправка...'; }
 
-  const { data, error } = await sb
+  // id создаём в браузере: после вставки анонимный посетитель не может читать таблицу (RLS)
+  const data = { id: crypto.randomUUID() };
+  const { error } = await sb
     .from('requests')
-    .insert({ device, issue, address, comment, status: 'received' })
-    .select()
-    .single();
+    .insert({ id: data.id, device, issue, address, comment, status: 'received', user_id: currentUser ? currentUser.id : null });
 
   if (btn) { btn.disabled = false; btn.textContent = 'Вызвать мастера →'; }
 
