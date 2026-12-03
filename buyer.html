@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Кабинет скупщика — аукцион б/у телефонов</title>
+<title>Кабинет партнёра по выкупу — Тез-Тез Жөнде</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#e53935">
@@ -53,7 +53,7 @@ ol{padding-left:1.2rem;line-height:1.8;font-size:.9rem;margin:1rem 0}
 </head>
 <body>
 <div class="wrap">
-  <div class="logo"><a href="/">Тез-Тез <span>Жөнде</span></a> · Скупщикам</div>
+  <div class="logo"><a href="/">Тез-Тез <span>Жөнде</span></a> · Партнёрам по выкупу</div>
   <div class="sub">Аукцион б/у телефонов от клиентов. Выиграли лот — получаете контакты продавца.</div>
 
   <!-- Вход / регистрация -->
@@ -68,9 +68,9 @@ ol{padding-left:1.2rem;line-height:1.8;font-size:.9rem;margin:1rem 0}
     <button id="a-btn" onclick="doAuth()">Войти</button>
   </div>
 
-  <!-- Профиль скупщика -->
+  <!-- Профиль партнёра -->
   <div class="card narrow" id="v-profile" style="display:none">
-    <h2>Профиль скупщика</h2>
+    <h2>Профиль партнёра</h2>
     <div class="msg" id="p-msg"></div>
     <input id="p-name" placeholder="Ваше имя">
     <input id="p-phone" placeholder="Телефон / WhatsApp">
@@ -165,7 +165,7 @@ async function init() {
     document.getElementById('sub-status').textContent = profile.blocked ? 'Ваш аккаунт заблокирован администратором.'
       : profile.subscription_until ? 'Подписка закончилась ' + new Date(profile.subscription_until).toLocaleDateString('ru-KZ') + '.'
       : 'Чтобы видеть лоты и делать ставки, оформите подписку.';
-    const text = `Здравствуйте! Хочу подписку скупщика. Email: ${user.email}, имя: ${profile.name}`;
+    const text = `Здравствуйте! Хочу подключиться как партнёр по выкупу. Email: ${user.email}, имя: ${profile.name}`;
     document.getElementById('wa-link').href = 'https://wa.me/77072950865?text=' + encodeURIComponent(text);
     return show('v-nosub');
   }

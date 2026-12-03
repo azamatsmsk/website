@@ -486,7 +486,6 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
     <li><a href="#tradein">Сдать телефон</a></li>
     <li><a href="#faq">FAQ</a></li><li><a href="#contact">Контакты</a></li>
     <li><a href="master.html" style="color:var(--accent)">Мастерам 🔧</a></li>
-    <li><a href="buyer.html">Скупщикам 💰</a></li>
   </ul>
   <div class="nav-right">
     <div id="nav-guest" style="display:flex;gap:.6rem;align-items:center">
@@ -843,7 +842,7 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
 <section id="tradein">
   <div class="tradein-grid">
     <div class="reveal">
-      <div class="section-tag">Скупка техники</div>
+      <div class="section-tag">Выкуп техники</div>
       <h2 class="section-title">Сдайте старый телефон<br><em style="color:var(--accent);font-style:normal">— получите деньги сразу</em></h2>
       <p style="color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem">Принимаем смартфоны в любом состоянии — рабочие, разбитые, не включаются. Оценка бесплатно, деньги наличными или на карту в день сдачи.</p>
 
@@ -854,7 +853,7 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
         </div>
         <div class="ts-item">
           <div class="ts-num">2</div>
-          <div class="ts-text"><h4>Загрузите фото — начнётся аукцион</h4><p>Наши проверенные скупщики 3 часа соревнуются за ваш телефон. Вы видите, как растёт цена.</p></div>
+          <div class="ts-text"><h4>Загрузите фото — начнётся аукцион</h4><p>Проверенные партнёры по выкупу в течение 3 часов предлагают цену за ваш телефон. Вы видите, как растёт цена.</p></div>
         </div>
         <div class="ts-item">
           <div class="ts-num">3</div>
@@ -926,7 +925,7 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
         <label>Фото телефона (до 6 шт.)</label>
         <input type="file" id="ti-photos" accept="image/*" multiple onchange="previewTiPhotos()"/>
         <div class="ti-photos" id="ti-photos-preview"></div>
-        <p style="font-size:.74rem;color:var(--muted);margin-top:.4rem">Ваше имя и телефон увидит только скупщик, выигравший аукцион.</p>
+        <p style="font-size:.74rem;color:var(--muted);margin-top:.4rem">Ваше имя и телефон увидит только партнёр, предложивший лучшую цену.</p>
       </div>
 
       <div class="auth-error" id="ti-error"></div>
@@ -1559,7 +1558,7 @@ async function submitTradeIn() {
     return;
   }
   if (files.length === 0) {
-    errEl.textContent = 'Добавьте хотя бы одно фото телефона — без фото скупщики не делают ставки';
+    errEl.textContent = 'Добавьте хотя бы одно фото телефона — без фото партнёры не смогут оценить устройство';
     errEl.classList.add('show');
     return;
   }
