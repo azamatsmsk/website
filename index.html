@@ -520,6 +520,25 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
       <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="your@email.com"/></div>
       <div class="form-group"><label>Пароль</label><input type="password" id="login-password" placeholder="••••••••"/></div>
       <button class="btn btn-primary btn-full" onclick="doLogin()" id="btn-login">Войти</button>
+      <div style="text-align:center;margin-top:1rem">
+        <a href="#" onclick="switchTab('reset');return false" style="font-size:.8rem;color:var(--red);font-weight:600;text-decoration:none">Забыли пароль?</a>
+      </div>
+    </div>
+
+    <!-- Reset password (request link) -->
+    <div id="panel-reset" style="display:none">
+      <div class="form-group"><label>Email</label><input type="email" id="reset-email" placeholder="your@email.com"/></div>
+      <button class="btn btn-primary btn-full" onclick="doResetRequest()" id="btn-reset">Отправить ссылку для сброса</button>
+      <div style="text-align:center;margin-top:1rem">
+        <a href="#" onclick="switchTab('login');return false" style="font-size:.8rem;color:var(--muted);text-decoration:none">← Вернуться ко входу</a>
+      </div>
+    </div>
+
+    <!-- Set new password (after clicking email link) -->
+    <div id="panel-newpass" style="display:none">
+      <div class="form-group"><label>Новый пароль</label><input type="password" id="new-password" placeholder="Минимум 6 символов"/></div>
+      <div class="form-group"><label>Повторите пароль</label><input type="password" id="new-password2" placeholder="••••••••"/></div>
+      <button class="btn btn-primary btn-full" onclick="doSetNewPassword()" id="btn-newpass">Сохранить новый пароль</button>
     </div>
 
     <!-- Register -->
@@ -1348,6 +1367,9 @@ let currentUser = null;
 
 // ─── AUTH STATE ───
 sb.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    setTimeout(() => openAuth('newpass'), 0);
+  }
   currentUser = session?.user || null;
   updateNavAuth();
   if (currentUser) {
@@ -1402,6 +1424,9 @@ document.getElementById('auth-modal').addEventListener('click', e => {
 function switchTab(t) {
   document.getElementById('panel-login').style.display    = t === 'login'    ? 'block' : 'none';
   document.getElementById('panel-register').style.display = t === 'register' ? 'block' : 'none';
+  document.getElementById('panel-reset').style.display    = t === 'reset'    ? 'block' : 'none';
+  document.getElementById('panel-newpass').style.display  = t === 'newpass'  ? 'block' : 'none';
+  if (t === 'reset') document.getElementById('reset-email').value = document.getElementById('login-email').value;
   document.getElementById('tab-login').classList.toggle('active',    t === 'login');
   document.getElementById('tab-register').classList.toggle('active', t === 'register');
   clearAuthMessages();
@@ -1433,6 +1458,35 @@ async function doLogin() {
   btn.innerHTML = 'Войти'; btn.disabled = false;
   if (error) return showAuthError('Неверный email или пароль');
   closeAuth();
+}
+
+async function doResetRequest() {
+  const email = document.getElementById('reset-email').value.trim();
+  if (!email) return showAuthError('Введите email');
+  const btn = document.getElementById('btn-reset');
+  btn.innerHTML = '<span class="loading-spinner"></span>Отправляем...';
+  btn.disabled = true;
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  btn.innerHTML = 'Отправить ссылку для сброса'; btn.disabled = false;
+  if (error) return showAuthError('Не удалось отправить письмо: ' + error.message);
+  showAuthSuccess('Письмо отправлено! Откройте ссылку из письма, чтобы задать новый пароль.');
+}
+
+async function doSetNewPassword() {
+  const p1 = document.getElementById('new-password').value;
+  const p2 = document.getElementById('new-password2').value;
+  if (p1.length < 6) return showAuthError('Пароль минимум 6 символов');
+  if (p1 !== p2) return showAuthError('Пароли не совпадают');
+  const btn = document.getElementById('btn-newpass');
+  btn.innerHTML = '<span class="loading-spinner"></span>Сохраняем...';
+  btn.disabled = true;
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  btn.innerHTML = 'Сохранить новый пароль'; btn.disabled = false;
+  if (error) return showAuthError('Ошибка: ' + error.message);
+  showAuthSuccess('Пароль изменён! Вы вошли в аккаунт.');
+  setTimeout(closeAuth, 1500);
 }
 
 async function doRegister() {
