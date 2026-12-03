@@ -9,7 +9,20 @@
 <meta property="og:description" content="Мастер приедет за 30 минут. Бесплатная диагностика, гарантия 12 месяцев на все виды работ.">
 <meta property="og:type" content="website">
 <meta name="robots" content="index, follow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e53935'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle'%3E%F0%9F%93%B1%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://tez-tez-jonde.com/">
+<meta property="og:url" content="https://tez-tez-jonde.com/">
+<meta property="og:site_name" content="Тез-Тез Жөнде">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://tez-tez-jonde.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e53935">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://tez-tez-jonde.com/#business", "name": "Тез-Тез Жөнде", "description": "Выездной ремонт телефонов в Астане: мастер за 30 минут, бесплатная диагностика, гарантия 12 месяцев.", "url": "https://tez-tez-jonde.com/", "telephone": "+77072950865", "image": "https://tez-tez-jonde.com/og-image.png", "logo": "https://tez-tez-jonde.com/icon-512.png", "priceRange": "3500–50000 ₸", "currenciesAccepted": "KZT", "paymentAccepted": "Наличные, банковская карта, Kaspi", "address": {"@type": "PostalAddress", "streetAddress": "Достык 6/1", "addressLocality": "Астана", "addressCountry": "KZ"}, "areaServed": {"@type": "City", "name": "Астана"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "08:00", "closes": "22:00"}], "sameAs": ["https://2gis.kz/astana/geo/70000001018760404"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит ремонт?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от модели телефона и типа поломки. Диагностика бесплатная — мастер приедет, осмотрит и назовёт точную цену перед началом работ. Вы вправе отказаться, если цена не устраивает."}}, {"@type": "Question", "name": "Как долго длится ремонт?", "acceptedAnswer": {"@type": "Answer", "text": "80% ремонтов выполняем прямо на месте за 30–90 минут. Сложные случаи (плата, корпус) — забираем на 1–2 дня и привозим обратно."}}, {"@type": "Question", "name": "Есть ли гарантия?", "acceptedAnswer": {"@type": "Answer", "text": "Да — 12 месяцев на все виды работ и установленные запчасти. Если в течение года возникнет та же проблема по нашей вине — устраним бесплатно. Выдаём гарантийный талон и чек."}}, {"@type": "Question", "name": "Какие запчасти используете?", "acceptedAnswer": {"@type": "Answer", "text": "Используем оригинальные и сертифицированные совместимые комплектующие. Перед ремонтом мастер уточняет какой тип запчасти вам нужен и сообщает разницу в цене и качестве."}}, {"@type": "Question", "name": "Как можно оплатить?", "acceptedAnswer": {"@type": "Answer", "text": "Наличными, картой любого банка или переводом на Kaspi. Оплата только после завершения ремонта — до начала работ ничего не берём."}}, {"@type": "Question", "name": "Работаете ли вы в выходные?", "acceptedAnswer": {"@type": "Answer", "text": "Да, работаем ежедневно с 8:00 до 22:00, включая субботу и воскресенье. Заявки принимаем круглосуточно."}}, {"@type": "Question", "name": "По каким районам Астаны выезжаете?", "acceptedAnswer": {"@type": "Answer", "text": "Выезжаем по всей Астане — Есиль, Алматы, Сарыарка, Байконыр, Нура. Выезд бесплатный. Также можете приехать к нам сами."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -608,10 +621,10 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
 
 <!-- LIVE COUNTER -->
 <div class="counter-bar">
-  <div class="counter-item"><div class="counter-num" id="cnt-today">5</div><div class="counter-lbl">ремонтов сегодня</div></div>
+  <div class="counter-item"><div class="counter-num">0 ₸</div><div class="counter-lbl">диагностика</div></div>
   <div class="counter-item"><div class="counter-num">5 000+</div><div class="counter-lbl">ремонтов всего</div></div>
   <div class="counter-item"><div class="counter-num">30 мин</div><div class="counter-lbl">среднее время выезда</div></div>
-  <div class="counter-item"><div class="counter-num" id="cnt-masters">1</div><div class="counter-lbl">мастер онлайн</div></div>
+  <div class="counter-item"><div class="counter-num">8–22</div><div class="counter-lbl">ежедневно, без выходных</div></div>
 </div>
 
 <!-- SERVICES -->
@@ -673,52 +686,6 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
   </div>
 </section>
 
-<!-- ЛИЧНЫЙ КАБИНЕТ -->
-
-<!-- BEFORE AFTER -->
-<section id="beforeafter">
-  <div class="section-tag">Наши работы</div>
-  <h2 class="section-title reveal">До и после ремонта</h2>
-  <div class="ba-grid">
-    <div class="ba-card reveal">
-      <div class="ba-images">
-        <div class="ba-side"><div class="ba-label before">До</div><div class="ba-placeholder">💔</div></div>
-        <div class="ba-divider"></div>
-        <div class="ba-side"><div class="ba-label after">После</div><div class="ba-placeholder">✨</div></div>
-      </div>
-      <div class="ba-info">
-        <div class="ba-device">iPhone 13 Pro — разбитый экран</div>
-        <div class="ba-desc">Клиент уронил телефон. Замена дисплея за 50 минут.</div>
-        <div class="ba-price">✓ Выполнено за 50 минут</div>
-      </div>
-    </div>
-    <div class="ba-card reveal">
-      <div class="ba-images">
-        <div class="ba-side"><div class="ba-label before">До</div><div class="ba-placeholder">💧</div></div>
-        <div class="ba-divider"></div>
-        <div class="ba-side"><div class="ba-label after">После</div><div class="ba-placeholder">✅</div></div>
-      </div>
-      <div class="ba-info">
-        <div class="ba-device">Samsung Galaxy S22 — попал в воду</div>
-        <div class="ba-desc">Просушка, чистка платы, замена разъёма. Телефон ожил.</div>
-        <div class="ba-price">✓ Выполнено за 1.5 часа</div>
-      </div>
-    </div>
-    <div class="ba-card reveal">
-      <div class="ba-images">
-        <div class="ba-side"><div class="ba-label before">До</div><div class="ba-placeholder">🔋</div></div>
-        <div class="ba-divider"></div>
-        <div class="ba-side"><div class="ba-label after">После</div><div class="ba-placeholder">⚡</div></div>
-      </div>
-      <div class="ba-info">
-        <div class="ba-device">iPhone 12 — не держит заряд</div>
-        <div class="ba-desc">Замена аккумулятора. Держит заряд весь день.</div>
-        <div class="ba-price">✓ Выполнено за 30 минут</div>
-      </div>
-    </div>
-  </div>
-  <p style="font-size:.8rem;color:var(--muted);margin-top:1.5rem;text-align:center">📸 Реальные фото работ добавим скоро — пока показываем схематично</p>
-</section>
 
 <!-- REVIEWS -->
 <section id="reviews">
@@ -850,7 +817,7 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
     <div class="section-tag">Отслеживание</div>
     <h2 class="section-title reveal">Статус заявки</h2>
     <div class="tracker-search reveal">
-      <input type="text" id="track-input" placeholder="Введите номер заявки: МФ-2025-XXXX"/>
+      <input type="text" id="track-input" placeholder="Номер заявки, например ТТ-A1B2"/>
       <button class="btn btn-primary" onclick="trackOrder()" style="white-space:nowrap">Найти →</button>
     </div>
     <div class="status-card" id="status-card">
@@ -867,16 +834,7 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
     </div>
     <div class="not-found" id="not-found">
       <div class="nf-icon">🔍</div><h3>Заявка не найдена</h3>
-      <p>Проверьте номер или позвоните: <a href="tel:+77072950865" style="color:var(--accent);text-decoration:none">+7 707 295-08-65</a></p>
-    </div>
-    <div class="demo-orders reveal">
-      <div class="demo-label">DEMO — примеры заявок:</div>
-      <div class="demo-pills">
-        <div class="demo-pill" onclick="loadDemo('МФ-2025-0012')">МФ-2025-0012 · Принята</div>
-        <div class="demo-pill" onclick="loadDemo('МФ-2025-0034')">МФ-2025-0034 · Мастер едет</div>
-        <div class="demo-pill" onclick="loadDemo('МФ-2025-0067')">МФ-2025-0067 · В ремонте</div>
-        <div class="demo-pill" onclick="loadDemo('МФ-2025-0091')">МФ-2025-0091 · Готово</div>
-      </div>
+      <p>Статус всех ваших заявок — в <a href="/cabinet" style="color:var(--red);text-decoration:none;font-weight:600">личном кабинете</a>. Или уточните у нас: <a href="tel:+77072950865" style="color:var(--red);text-decoration:none">+7 707 295-08-65</a> · <a href="https://wa.me/77072950865?text=Здравствуйте!%20Хочу%20узнать%20статус%20заявки" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none">WhatsApp</a></p>
     </div>
   </div>
 </section>
@@ -1156,118 +1114,6 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
 </section>
 
 
-<!-- PLATFORM FEATURES -->
-<section id="platform">
-  <div class="section-tag">Платформа</div>
-  <h2 class="section-title reveal">Всё что нужно<br>для удобной работы</h2>
-  <div class="platform-grid">
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">📋</div>
-      <div><div class="pc-title">Удобная форма заявки</div><div class="pc-desc">Клиент выбирает модель, поломку, адрес и удобное время</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">💬</div>
-      <div><div class="pc-title">Кнопка WhatsApp и звонка</div><div class="pc-desc">Плавающая кнопка WhatsApp и кнопка звонка в шапке</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">📍</div>
-      <div><div class="pc-title">Отслеживание статуса</div><div class="pc-desc">Клиент видит этапы: принята → мастер едет → в работе → готово</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">⭐</div>
-      <div><div class="pc-title">Отзывы клиентов</div><div class="pc-desc">Раздел с рейтингом и отзывами по 2ГИС и Google</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">📸</div>
-      <div><div class="pc-title">Фото выполненных работ</div><div class="pc-desc">Раздел «До и после» — реальные примеры ремонтов</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">🧮</div>
-      <div><div class="pc-title">Калькулятор цен</div><div class="pc-desc">Интерактивный калькулятор для всех моделей iPhone и Samsung</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">🛡️</div>
-      <div><div class="pc-title">Информация о гарантии</div><div class="pc-desc">12 месяцев на все виды работ с гарантийным талоном</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">🗺️</div>
-      <div><div class="pc-title">Карта и контакты</div><div class="pc-desc">Карта 2ГИС с зоной покрытия по Астане</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">🔒</div>
-      <div><div class="pc-title">SSL-сертификат (HTTPS)</div><div class="pc-desc">Сайт защищён — зелёный замок в браузере через Vercel</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">🔧</div>
-      <div><div class="pc-title">Регистрация мастеров</div><div class="pc-desc">Отдельная страница <a href="master.html" style="color:var(--red)">master.html</a> — кабинет и заявки</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">👤</div>
-      <div><div class="pc-title">Регистрация клиентов</div><div class="pc-desc">Отдельная страница <a href="cabinet.html" style="color:var(--red)">cabinet.html</a> — история и новые заявки</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">🏠</div>
-      <div><div class="pc-title">Личные кабинеты</div><div class="pc-desc">Клиент видит все заявки, мастер — свою очередь</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">🌟</div>
-      <div><div class="pc-title">Рейтинг мастеров</div><div class="pc-desc">Звёздный рейтинг и количество выполненных ремонтов</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">💭</div>
-      <div><div class="pc-title">Онлайн-чат</div><div class="pc-desc">Виджет быстрого чата с оператором прямо на сайте</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">🚗</div>
-      <div><div class="pc-title">Заказ выезда мастера</div><div class="pc-desc">Форма вызова мастера с выбором адреса и времени</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card done reveal">
-      <div class="pc-icon">💳</div>
-      <div><div class="pc-title">Безопасная оплата</div><div class="pc-desc">Kaspi перевод, наличные или карта — только после ремонта</div><span class="pc-badge done">✓ Готово</span></div>
-    </div>
-
-    <div class="platform-card soon reveal">
-      <div class="pc-icon">📨</div>
-      <div><div class="pc-title">SMS и Email уведомления</div><div class="pc-desc">Telegram-уведомления мастеру настроены. SMS через провайдер — в разработке</div><span class="pc-badge soon">⚡ Частично</span></div>
-    </div>
-
-  </div>
-
-  <!-- Rating detail -->
-  <div style="margin-top:2rem;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.5rem;max-width:480px">
-    <div class="section-tag" style="margin-bottom:.8rem">Рейтинг сервиса</div>
-    <div style="display:flex;align-items:center;gap:1.2rem;margin-bottom:1rem">
-      <div style="font-family:var(--font-head);font-size:3rem;font-weight:900;color:var(--red);line-height:1">4.8</div>
-      <div>
-        <div class="star-rating">★★★★★</div>
-        <div style="font-size:.78rem;color:var(--muted);margin-top:.3rem">на основе отзывов 2ГИС и Google</div>
-      </div>
-    </div>
-    <div class="rating-bar-wrap">
-      <div class="rating-bar-row"><span style="min-width:12px">5★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:82%"></div></div><span style="min-width:25px;color:var(--muted)">82%</span></div>
-      <div class="rating-bar-row"><span style="min-width:12px">4★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:12%"></div></div><span style="min-width:25px;color:var(--muted)">12%</span></div>
-      <div class="rating-bar-row"><span style="min-width:12px">3★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:4%"></div></div><span style="min-width:25px;color:var(--muted)">4%</span></div>
-      <div class="rating-bar-row"><span style="min-width:12px">2★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:2%"></div></div><span style="min-width:25px;color:var(--muted)">2%</span></div>
-      <div class="rating-bar-row"><span style="min-width:12px">1★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:0%"></div></div><span style="min-width:25px;color:var(--muted)">0%</span></div>
-    </div>
-  </div>
-</section>
 
 <!-- CONTACT -->
 <section id="contact">
@@ -1278,9 +1124,9 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
       <p class="reveal" style="color:var(--text2);line-height:1.7;font-size:.95rem;margin-bottom:2rem">Оставьте заявку — перезвоним в течение 5 минут.</p>
       <div class="contact-items reveal">
         <div class="contact-item"><div class="contact-item-icon">📞</div><div><div style="font-size:.75rem;color:var(--muted);margin-bottom:.2rem">Телефон</div><a href="tel:+77072950865" style="color:var(--white);text-decoration:none;font-weight:600">+7 707 295-08-65</a></div></div>
-        <div class="contact-item"><div class="contact-item-icon">💬</div><div><div style="font-size:.75rem;color:var(--muted);margin-bottom:.2rem">WhatsApp / Telegram</div><span style="font-weight:600">+7 707 295-08-65</span></div></div>
+        <div class="contact-item"><div class="contact-item-icon">💬</div><div><div style="font-size:.75rem;color:var(--muted);margin-bottom:.2rem">Написать</div><a href="https://wa.me/77072950865" target="_blank" rel="noopener" style="font-weight:600;color:inherit;text-decoration:none">WhatsApp</a> · <a href="https://t.me/+77072950865" target="_blank" rel="noopener" style="font-weight:600;color:inherit;text-decoration:none">Telegram</a></div></div>
         <div class="contact-item"><div class="contact-item-icon">🕐</div><div><div style="font-size:.75rem;color:var(--muted);margin-bottom:.2rem">Режим работы</div><span style="font-weight:600">Ежедневно, 8:00 — 22:00</span></div></div>
-        <div class="contact-item"><div class="contact-item-icon">📍</div><div><div style="font-size:.75rem;color:var(--muted);margin-bottom:.2rem">Зона обслуживания</div><span style="font-weight:600">г. Астана — выезд бесплатно</span></div></div>
+        <div class="contact-item"><div class="contact-item-icon">📍</div><div><div style="font-size:.75rem;color:var(--muted);margin-bottom:.2rem">Зона обслуживания</div><span style="font-weight:600">г. Астана — выезд бесплатно<br>Приём в сервисе: Достык 6/1</span></div></div>
       </div>
     </div>
     <div class="form-card reveal">
@@ -1339,6 +1185,7 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
         <a href="#services">Ремонт телефонов</a>
         <a href="iphone.html">Ремонт iPhone</a>
         <a href="samsung.html">Ремонт Samsung</a>
+        <a href="zamena-ekrana-iphone-14.html">Замена экрана iPhone 14</a>
         <a href="#tradein">Сдать телефон</a>
         <a href="#tracker">Статус заявки</a>
         <a href="#reviews">Отзывы</a>
@@ -1351,23 +1198,25 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
         <a href="esil.html">Район Есиль</a>
         <a href="baykonyur.html">Район Байконыр</a>
         <a href="saryarka.html">Район Сарыарка</a>
+        <a href="almaty.html">Район Алматы</a>
+        <a href="https://t.me/+77072950865" target="_blank" rel="noopener">Telegram</a>
         <a href="master.html">Кабинет мастера 🔧</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2025 Тез-Тез Жөнде. Ремонт телефонов с выездом.</p>
+    <p>© <span id="year">2026</span> Тез-Тез Жөнде. Ремонт телефонов с выездом.</p>
     <p>Оплата наличными, картой или Kaspi после ремонта</p>
   </div>
 </footer>
 <div class="legal-bar">Цены на сайте ориентировочные. Точная стоимость — после бесплатной диагностики на месте. · <a href="privacy.html">Политика конфиденциальности</a></div>
 <div class="legal-bar">
   <p>Оплата наличными, картой или переводом на Kaspi после выполнения работ. Чек и гарантийный талон выдаются на каждый заказ.</p>
-  <a href="#contact">Реквизиты / договор оферты</a>
 </div>
 
 <script>
 document.body.classList.add("js-loaded");
+document.getElementById("year").textContent = new Date().getFullYear();
 // ─── SUPABASE INIT ───
 const SUPABASE_URL = 'https://exmwkutxjyrwqzhxtjba.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_1MB5-b5BJAlK_XdoMLkZMA_0W-gC4sy';
@@ -1598,13 +1447,8 @@ async function submitRequest() {
   setTimeout(() => { switchCabTab('requests'); loadCabinet(); }, 1500);
 }
 
-// ─── DEMO ORDERS ───
-const ORDERS = {
-  'МФ-2025-0012': { device:'Samsung Galaxy S23', issue:'Разбит экран', status:'received', address:'Есиль, ул. Мангілік Ел', price:'≈ 12 000 ₸', created:'28 мая, 10:14', master:null, timeline:[{label:'Заявка принята',icon:'📋',done:true,time:'10:14'},{label:'Мастер назначен',icon:'👨‍🔧',done:false,time:''},{label:'Мастер едет',icon:'🚗',done:false,time:''},{label:'В работе',icon:'🔧',done:false,time:''},{label:'Готово',icon:'✅',done:false,time:''}]},
-  'МФ-2025-0034': { device:'Apple iPhone 14 Pro', issue:'Не держит батарея', status:'assigned', address:'Байконыр, ул. Туркестан', price:'≈ 8 000 ₸', created:'28 мая, 09:40', master:{name:'Данияр Сейткали',meta:'⭐ 4.9 · 312 ремонтов · в пути'}, timeline:[{label:'Заявка принята',icon:'📋',done:true,time:'09:40'},{label:'Мастер назначен',icon:'👨‍🔧',done:true,time:'09:47'},{label:'Мастер едет',icon:'🚗',done:true,active:true,time:'10:02'},{label:'В работе',icon:'🔧',done:false,time:''},{label:'Готово',icon:'✅',done:false,time:''}]},
-  'МФ-2025-0067': { device:'Xiaomi 13T Pro', issue:'Попал в воду', status:'inprogress', address:'Алматы р-н, ул. Достык', price:'≈ 9 500 ₸', created:'28 мая, 08:30', master:{name:'Аслан Бекенов',meta:'⭐ 5.0 · 540 ремонтов · на месте'}, timeline:[{label:'Заявка принята',icon:'📋',done:true,time:'08:30'},{label:'Мастер назначен',icon:'👨‍🔧',done:true,time:'08:38'},{label:'Мастер едет',icon:'🚗',done:true,time:'08:50'},{label:'В работе',icon:'🔧',done:true,active:true,time:'09:15'},{label:'Готово',icon:'✅',done:false,time:''}]},
-  'МФ-2025-0091': { device:'Samsung Galaxy A54', issue:'Замена разъёма зарядки', status:'done', address:'Сарыарка р-н, ул. Желтоксан', price:'4 500 ₸', created:'27 мая, 15:10', master:{name:'Нурлан Абдуллаев',meta:'⭐ 4.8 · 201 ремонт · завершил'}, timeline:[{label:'Заявка принята',icon:'📋',done:true,time:'15:10'},{label:'Мастер назначен',icon:'👨‍🔧',done:true,time:'15:18'},{label:'Мастер едет',icon:'🚗',done:true,time:'15:35'},{label:'В работе',icon:'🔧',done:true,time:'15:55'},{label:'Готово',icon:'✅',done:true,time:'16:40'}]}
-};
+// Заявки, оформленные в этой вкладке (номер показывается клиенту после отправки)
+const ORDERS = {};
 const STATUS_META = {
   received:{label:'Заявка принята',cls:'badge-received',dot:true},
   assigned:{label:'Мастер назначен',cls:'badge-assigned',dot:true},
@@ -1613,7 +1457,6 @@ const STATUS_META = {
 };
 
 function trackOrder() { showOrder(document.getElementById('track-input').value.trim().toUpperCase()); }
-function loadDemo(id) { document.getElementById('track-input').value = id; showOrder(id); document.getElementById('tracker').scrollIntoView({behavior:'smooth'}); }
 
 function showOrder(id) {
   const card = document.getElementById('status-card');
@@ -1792,7 +1635,7 @@ async function submitForm() {
     return;
   }
 
-  const orderId = 'МФ-2025-' + data.id.slice(0, 4).toUpperCase();
+  const orderId = 'ТТ-' + data.id.slice(0, 4).toUpperCase();
   ORDERS[orderId] = { device, issue, status:'received', address, price:'Уточняется', created: new Date().toLocaleString('ru-KZ',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}), master:null, timeline:[{label:'Заявка принята',icon:'📋',done:true,time:new Date().toLocaleTimeString('ru-KZ',{hour:'2-digit',minute:'2-digit'})},{label:'Мастер назначен',icon:'👨‍🔧',done:false,time:''},{label:'Мастер едет',icon:'🚗',done:false,time:''},{label:'В работе',icon:'🔧',done:false,time:''},{label:'Готово',icon:'✅',done:false,time:''}]};
   document.getElementById('form-wrap').style.display='none';
   document.getElementById('form-success').style.display='block';
@@ -1961,13 +1804,6 @@ function calcPrice() {
   res.classList.add('show');
 }
 
-// ─── LIVE COUNTER ───
-(function() {
-  const hour = new Date().getHours();
-  const todayCount = (hour < 8) ? 0 : Math.min(Math.floor((hour - 8) * 0.6) + 1, 9);
-  const el = document.getElementById('cnt-today');
-  if (el) el.textContent = todayCount;
-})();
 
 
 // ─── SCROLL REVEAL ───

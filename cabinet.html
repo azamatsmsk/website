@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тез-Тез Жөнде — Личный кабинет</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#e53935">
+<meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -403,7 +407,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-hei
         <div class="page-title">Трекер статуса</div>
         <div class="page-sub">Введите номер заявки или выберите из своих</div>
         <div style="display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap">
-          <input type="text" id="track-inp" placeholder="МФ-2025-XXXX" style="flex:1;min-width:200px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:.8rem 1rem;color:var(--text);font-family:var(--font-body);font-size:.9rem;outline:none" onfocus="this.style.borderColor='var(--red)'" onblur="this.style.borderColor='var(--border)'" onkeydown="if(event.key==='Enter')trackOrder()"/>
+          <input type="text" id="track-inp" placeholder="ТТ-A1B2" style="flex:1;min-width:200px;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:.8rem 1rem;color:var(--text);font-family:var(--font-body);font-size:.9rem;outline:none" onfocus="this.style.borderColor='var(--red)'" onblur="this.style.borderColor='var(--border)'" onkeydown="if(event.key==='Enter')trackOrder()"/>
           <button class="btn btn-primary" onclick="trackOrder()">Найти →</button>
         </div>
         <div id="track-result"></div>
@@ -750,7 +754,8 @@ function trackOrder() {
   if (!id) { el.innerHTML = '<p style="color:var(--muted);font-size:.85rem">Введите номер заявки</p>'; return; }
 
   // Check in own requests first
-  const own = repairRequests.find(r => r.id.startsWith(id) || id.startsWith('МФ'));
+  const key = id.replace(/^(ТТ|TT|МФ-\d{4})-?/i, '').toLowerCase();
+  const own = key.length >= 4 && repairRequests.find(r => String(r.id).toLowerCase().startsWith(key));
   if (own) {
     const meta = STATUS_META[own.status] || STATUS_META.received;
     const date = new Date(own.created_at).toLocaleString('ru-KZ',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});

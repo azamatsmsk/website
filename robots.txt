@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /master
+Disallow: /buyer
+Disallow: /lot
+Disallow: /cabinet
+
+Sitemap: https://tez-tez-jonde.com/sitemap.xml
