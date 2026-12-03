@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>МобиФикс — Админ-панель</title>
+<title>Тез-Тез Жөнде — Админ-панель</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#e53935">
+<meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -53,7 +57,7 @@ select{background:var(--gray);color:var(--white);border:1px solid rgba(255,255,2
     <button class="logout" onclick="logout()">Выйти</button>
     <div class="sec">🔧 Заявки на ремонт</div>
     <div id="list"></div>
-    <div class="sec">💰 Скупщики (подписки)</div>
+    <div class="sec">💰 Партнёры по выкупу (подписки)</div>
     <div id="buyers"></div>
     <div class="sec">📱 Аукционы б/у телефонов</div>
     <div id="lots"></div>
@@ -107,7 +111,7 @@ async function loadBuyers() {
   const el = document.getElementById('buyers');
   const { data, error } = await sb.from('buyers').select('*').order('created_at', { ascending: false });
   if (error) { el.innerHTML = '<p style="color:#f87171">Ошибка: ' + esc(error.message) + '</p>'; return; }
-  if (!data.length) { el.innerHTML = '<div class="empty">Скупщиков пока нет. Они регистрируются на странице buyer.html</div>'; return; }
+  if (!data.length) { el.innerHTML = '<div class="empty">Партнёров пока нет. Они регистрируются на странице /buyer</div>'; return; }
   el.innerHTML = data.map(b => {
     const active = !b.blocked && b.subscription_until && new Date(b.subscription_until) > new Date();
     return `<div class="req-card">
