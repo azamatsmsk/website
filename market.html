@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маркет б/у телефонов — Тез-Тез Жөнде</title>
+<meta name="description" content="Б/у телефоны от владельцев в Астане: делайте ставки, пишите продавцу, сохраняйте в избранное.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+:root{--red:#e53935;--red-d:#c62828;--bg:#f5f7fa;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--line:#e6e9ef;--green:#16a34a;--orange:#ea580c;--font-head:'Unbounded',sans-serif;--font-body:'Mulish',sans-serif}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;padding-bottom:76px;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+
+/* шапка */
+header{background:#fff;border-bottom:1.5px solid var(--line);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 0}
+.logo{font-family:var(--font-head);font-weight:900;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--red)}
+.search{flex:1;position:relative;min-width:0}
+.search input{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.65rem .9rem .65rem 2.3rem;font-size:.92rem;outline:none;color:var(--text)}
+.search input:focus{border-color:var(--red);background:#fff}
+.search:before{content:"🔍";position:absolute;left:.75rem;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.6}
+.btn{background:var(--red);color:#fff;border:none;border-radius:12px;padding:.7rem 1.1rem;font-weight:700;font-size:.86rem;white-space:nowrap;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{background:var(--red-d)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:#fff;color:var(--text);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--red);color:var(--red)}
+.btn.block{display:block;width:100%}
+.btn.sm{padding:.5rem .85rem;font-size:.8rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--text);border-radius:99px;padding:.42rem .95rem;font-size:.84rem;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--text);border-color:var(--text);color:#fff}
+
+/* навигация */
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1.5px solid var(--line);display:flex;z-index:25;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;padding:.55rem .2rem .5rem;font-size:.7rem;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+nav button b{font-size:1.25rem;line-height:1;font-weight:400}
+nav button.on{color:var(--red)}
+.dot{position:absolute;top:3px;left:calc(50% + 6px);background:var(--red);color:#fff;border-radius:99px;font-size:.62rem;font-style:normal;padding:1px 5px;font-weight:700}
+
+/* витрина */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 12px;flex-wrap:wrap}
+.bar h1{font-family:var(--font-head);font-size:1.05rem}
+.bar select{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.5rem .7rem;font-size:.84rem;font-weight:600;color:var(--text);outline:none}
+.hint{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:.8rem 1rem;font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.5}
+.hint b{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 2px 10px rgba(26,26,46,.04);transition:box-shadow .15s,transform .15s;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 8px 24px rgba(26,26,46,.1);transform:translateY(-2px)}
+.card.lead{border-color:var(--green)}
+.ph{position:relative;aspect-ratio:1/1;background:#eef1f5;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.heart{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);border:none;font-size:1.1rem;color:#9ca3af;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.heart.on{color:var(--red)}
+.tb{position:absolute;left:8px;bottom:8px;background:rgba(26,26,46,.82);color:#fff;border-radius:99px;font-size:.72rem;font-weight:700;padding:.22rem .6rem}
+.tb.soon{background:var(--orange)}
+.lb{position:absolute;left:8px;top:8px;background:var(--green);color:#fff;border-radius:99px;font-size:.68rem;font-weight:700;padding:.2rem .55rem}
+.lb.out{background:var(--red)}
+.cb{padding:.65rem .75rem .8rem}
+.price{font-family:var(--font-head);font-weight:900;font-size:1rem}
+.price small{font-family:var(--font-body);font-weight:600;font-size:.74rem;color:var(--muted)}
+.ttl{font-weight:700;font-size:.9rem;margin-top:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--muted);font-size:.78rem;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:2.2rem 1rem;text-align:center;color:var(--muted);font-size:.92rem;line-height:1.6}
+.empty .btn{margin-top:.9rem}
+.sec{font-family:var(--font-head);font-size:.88rem;margin:22px 0 10px}
+.pbox{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:6px}
+.pbox .row{display:flex;justify-content:space-between;gap:10px;padding:.35rem 0;font-size:.9rem}
+.contact{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:.75rem;font-size:.9rem;line-height:1.7;margin-top:.5rem}
+.contact a{color:var(--green);font-weight:700}
+
+/* лот */
+.ov{position:fixed;inset:0;background:rgba(20,24,40,.5);z-index:40;display:none}
+.ov.show{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:94vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;z-index:41;padding:14px 14px 22px;-webkit-overflow-scrolling:touch}
+@media(min-width:768px){.sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(940px,94vw);max-height:90vh;border-radius:20px;padding:20px;display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}}
+.x{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:var(--bg);font-size:1.2rem;z-index:2}
+.gal .main{aspect-ratio:1/1;border-radius:14px;background:#eef1f5;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:4rem}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+.thumbs img{width:58px;height:58px;object-fit:cover;border-radius:9px;border:2px solid transparent;cursor:pointer;flex:none}
+.thumbs img.on{border-color:var(--red)}
+.info h2{font-family:var(--font-head);font-size:1.15rem;margin:.9rem 0 .2rem;padding-right:2rem}
+@media(min-width:768px){.info h2{margin-top:0}}
+.tag{display:inline-block;background:var(--bg);border-radius:99px;padding:.25rem .7rem;font-size:.78rem;font-weight:700;margin:.2rem .3rem .2rem 0}
+.big{font-family:var(--font-head);font-weight:900;font-size:1.7rem;margin:.6rem 0 .1rem}
+.timer{color:var(--orange);font-weight:700;font-size:.9rem}
+.sell{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:.6rem .8rem;margin:.9rem 0;font-size:.9rem}
+.av{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.bidrow{display:flex;gap:8px;margin:.8rem 0 .4rem}
+.bidrow input{flex:1;min-width:0}
+input.in,textarea.in{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.7rem .9rem;font-size:.95rem;outline:none;color:var(--text);margin-bottom:.6rem}
+.in:focus{border-color:var(--red)}
+.actions{display:flex;gap:8px;margin-top:.5rem}
+.actions .btn{flex:1}
+.msg{font-size:.84rem;padding:.55rem .75rem;border-radius:10px;margin:.4rem 0;display:none}
+.msg.err{display:block;background:#fef2f2;color:#b91c1c}
+.msg.ok{display:block;background:#f0fdf4;color:var(--green)}
+.note{color:var(--muted);font-size:.8rem;line-height:1.5;margin-top:.6rem}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,92vw);background:#fff;border-radius:18px;padding:1.4rem;z-index:41;max-height:92vh;overflow:auto}
+.modal h2{font-family:var(--font-head);font-size:1.05rem;margin-bottom:.9rem;padding-right:2rem}
+.tabs2{display:flex;gap:6px;margin-bottom:.9rem}
+.tabs2 button{flex:1;padding:.6rem;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.85rem}
+.tabs2 button.on{background:var(--red);border-color:var(--red);color:#fff}
+
+/* чаты */
+.chat{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+@media(min-width:768px){.chat{grid-template-columns:320px 1fr;min-height:60vh}}
+.threads{background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.th{display:flex;gap:10px;padding:.7rem .8rem;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
+.th:last-child{border-bottom:none}
+.th:hover,.th.on{background:#fff5f5}
+.th img,.th .ph2{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#eef1f5;flex:none;display:flex;align-items:center;justify-content:center}
+.th .t{min-width:0;flex:1}
+.th .t b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th .t span{display:block;color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th .u{background:var(--red);color:#fff;border-radius:99px;font-size:.7rem;font-weight:700;padding:1px 7px}
+.conv{background:#fff;border:1.5px solid var(--line);border-radius:14px;display:flex;flex-direction:column;height:calc(100vh - 210px);min-height:360px}
+.conv .hd2{display:flex;align-items:center;gap:10px;padding:.7rem .9rem;border-bottom:1.5px solid var(--line)}
+.conv .hd2 b{font-size:.92rem}
+.conv .hd2 span{color:var(--muted);font-size:.8rem;display:block}
+.back{display:none;border:none;background:var(--bg);width:34px;height:34px;border-radius:50%;font-size:1rem}
+.msgs{flex:1;overflow-y:auto;padding:.8rem;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.bub{max-width:80%;padding:.5rem .8rem;border-radius:14px;font-size:.9rem;line-height:1.45;word-wrap:break-word;white-space:pre-wrap}
+.bub.me{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:4px}
+.bub.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub i{display:block;font-style:normal;font-size:.68rem;opacity:.7;margin-top:2px}
+.send{display:flex;gap:8px;padding:.7rem;border-top:1.5px solid var(--line)}
+.send input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:.65rem .9rem;font-size:.95rem;outline:none}
+.send input:focus{border-color:var(--red)}
+@media(max-width:767px){
+  .chat.open .threads{display:none}
+  .chat:not(.open) .conv{display:none}
+  .back{display:block}
+  .conv{height:calc(100vh - 290px);min-height:320px}
+}
+@media(min-width:768px){
+  body{padding-bottom:0}
+  nav{position:static;border:none;background:none;max-width:1100px;margin:0 auto;padding:0 14px}
+  nav button{flex:none;flex-direction:row;gap:7px;font-size:.86rem;padding:.7rem 1rem;border-bottom:2.5px solid transparent;border-radius:0}
+  nav button.on{border-bottom-color:var(--red)}
+  nav button b{font-size:1rem}
+  .dot{position:static;margin-left:2px}
+  .navwrap{background:#fff;border-bottom:1.5px solid var(--line)}
+  .conv{height:calc(100vh - 260px)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <a class="logo" href="/">Тез-Тез <span>Жөнде</span></a>
+      <div class="search"><input id="q" type="search" placeholder="Найти телефон" autocomplete="off"></div>
+      <a class="btn" href="/#tradein">Продать</a>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<div class="navwrap"><nav id="nav">
+  <button data-go="feed" class="on"><b>🏠</b>Витрина</button>
+  <button data-go="fav"><b>♡</b>Избранное</button>
+  <button data-go="chats"><b>💬</b>Сообщения<i class="dot" id="dot" hidden></i></button>
+  <button data-go="me"><b>👤</b>Профиль</button>
+</nav></div>
+
+<main class="wrap">
+  <!-- Витрина -->
+  <section id="v-feed">
+    <div class="bar">
+      <h1>Телефоны на аукционе</h1>
+      <select id="sort">
+        <option value="end">Скоро заканчиваются</option>
+        <option value="new">Новые</option>
+        <option value="pa">Цена: по возрастанию</option>
+        <option value="pd">Цена: по убыванию</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="hint"><b>Как это работает.</b> Владелец выставляет телефон, покупатели делают ставки 3 часа. Кто дал больше всех — получает контакты продавца и договаривается о встрече. Пока идёт торг, общайтесь в чате на сайте.</div>
+  </section>
+
+  <!-- Избранное -->
+  <section id="v-fav" hidden>
+    <div class="bar"><h1>Избранное</h1></div>
+    <div class="grid" id="favgrid"></div>
+  </section>
+
+  <!-- Сообщения -->
+  <section id="v-chats" hidden>
+    <div class="bar"><h1>Сообщения</h1></div>
+    <div id="chatbox"></div>
+  </section>
+
+  <!-- Профиль -->
+  <section id="v-me" hidden>
+    <div class="bar"><h1>Профиль</h1></div>
+    <div id="mebox"></div>
+  </section>
+</main>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet" hidden></div>
+<div class="modal" id="modal" hidden></div>
+
+<script>
+const SUPABASE_URL = 'https://exmwkutxjyrwqzhxtjba.supabase.co';
+const sb = supabase.createClient(SUPABASE_URL, 'sb_publishable_1MB5-b5BJAlK_XdoMLkZMA_0W-gC4sy');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n).toLocaleString('ru-KZ') + ' ₸';
+const photoUrl = p => `${SUPABASE_URL}/storage/v1/object/public/tradein-photos/${encodeURI(p)}`;
+
+let user = null, profile = null, lots = [], favs = new Set(), threads = [], won = [];
+let view = 'feed', brand = 'all', query = '', sortBy = 'end';
+let curLot = null, curPhoto = 0, curThread = null, convMsgs = [], lastLoad = 0, authMode = 'login';
+
+const BRANDS = [['all','Все'],['iphone','iPhone'],['samsung','Samsung'],['xiaomi','Xiaomi'],['other','Другие']];
+const brandOf = d => /iphone|айфон|apple/i.test(d) ? 'iphone' : /samsung|galaxy|самсунг/i.test(d) ? 'samsung' : /xiaomi|redmi|poco|сяоми/i.test(d) ? 'xiaomi' : 'other';
+
+function fmt(ms) {
+  if (ms <= 0) return 'завершается';
+  const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
+}
+function priceOf(l) { return l.top_bid || l.estimate_min || 0; }
+function setMsg(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+/* ───────── витрина ───────── */
+function filtered(src) {
+  let a = src.filter(l => (brand === 'all' || brandOf(l.device) === brand) &&
+    (!query || (l.device + ' ' + (l.condition||'') + ' ' + (l.comment||'')).toLowerCase().includes(query)));
+  if (sortBy === 'new') a.sort((x, y) => new Date(y.created_at) - new Date(x.created_at));
+  else if (sortBy === 'pa') a.sort((x, y) => priceOf(x) - priceOf(y));
+  else if (sortBy === 'pd') a.sort((x, y) => priceOf(y) - priceOf(x));
+  else a.sort((x, y) => new Date(x.auction_ends_at) - new Date(y.auction_ends_at));
+  return a;
+}
+function cardHtml(l) {
+  const ms = new Date(l.auction_ends_at) - Date.now();
+  const img = l.photos && l.photos[0] ? `<img loading="lazy" src="${photoUrl(l.photos[0])}" alt="">` : '📱';
+  const badge = l.i_am_leader ? '<span class="lb">Вы лидируете</span>' : (l.my_bid ? '<span class="lb out">Перебили</span>' : '');
+  return `<div class="card ${l.i_am_leader ? 'lead' : ''}" data-open="${esc(l.id)}">
+    <div class="ph">${img}${badge}
+      <button class="heart ${favs.has(l.id) ? 'on' : ''}" data-fav="${esc(l.id)}" aria-label="В избранное">${favs.has(l.id) ? '♥' : '♡'}</button>
+      <span class="tb ${ms < 6e5 ? 'soon' : ''}" data-ends="${esc(l.auction_ends_at)}">⏱ ${fmt(ms)}</span>
+    </div>
+    <div class="cb">
+      <div class="price">${l.top_bid ? money(l.top_bid) : (l.estimate_min ? '<small>от</small> ' + money(l.estimate_min) : '—')}</div>
+      <div class="ttl">${esc(l.device)}</div>
+      <div class="meta">${esc(l.condition || '')} · ${l.bids_count ? l.bids_count + ' ' + plural(l.bids_count) : 'нет ставок'}</div>
+    </div></div>`;
+}
+function plural(n) { const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'ставка' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'ставки' : 'ставок'; }
+
+function renderFeed() {
+  const list = filtered(lots);
+  $('grid').innerHTML = list.length ? list.map(cardHtml).join('')
+    : `<div class="empty" style="grid-column:1/-1">${lots.length ? 'Ничего не найдено. Измените поиск или фильтр.' : 'Сейчас нет активных лотов.<br>Выставьте свой телефон — покупатели увидят его здесь.'}<br><a class="btn" href="/#tradein">Продать телефон</a></div>`;
+}
+function renderFav() {
+  const list = filtered(lots.filter(l => favs.has(l.id)));
+  $('favgrid').innerHTML = list.length ? list.map(cardHtml).join('')
+    : `<div class="empty" style="grid-column:1/-1">${user ? 'В избранном пока пусто. Нажмите ♡ на карточке телефона.' : 'Войдите, чтобы сохранять телефоны в избранное.'}<br>${user ? '' : '<button class="btn" onclick="openAuth()">Войти</button>'}</div>`;
+}
+function renderAll() {
+  if (view === 'feed') renderFeed();
+  if (view === 'fav') renderFav();
+  if (view === 'me') renderMe();
+  if (curLot) renderSheet();
+}
+
+async function loadLots() {
+  lastLoad = Date.now();
+  const { data, error } = await sb.rpc('get_public_lots');
+  if (error) { if (!lots.length) $('grid').innerHTML = '<div class="empty" style="grid-column:1/-1">Не удалось загрузить лоты. Обновите страницу.</div>'; return; }
+  lots = data || [];
+  renderAll();
+}
+function tick() {
+  let ended = false;
+  document.querySelectorAll('[data-ends]').forEach(t => {
+    const ms = new Date(t.dataset.ends) - Date.now();
+    t.textContent = '⏱ ' + fmt(ms);
+    t.classList.toggle('soon', ms < 6e5);
+    if (ms <= 0) ended = true;
+  });
+  const lt = $('ltimer');
+  if (lt && curLot) { const l = lots.find(x => x.id === curLot); if (l) lt.textContent = '⏱ осталось ' + fmt(new Date(l.auction_ends_at) - Date.now()); }
+  if ((ended && Date.now() - lastLoad > 3000) || Date.now() - lastLoad > 10000) loadLots();
+}
+
+/* ───────── карточка лота ───────── */
+function openLot(id) { curLot = id; curPhoto = 0; $('ov').classList.add('show'); $('sheet').hidden = false; renderSheet(); }
+function closeAll() { curLot = null; $('ov').classList.remove('show'); $('sheet').hidden = true; $('modal').hidden = true; }
+
+function renderSheet() {
+  const l = lots.find(x => x.id === curLot);
+  const sh = $('sheet');
+  if (!l) { sh.innerHTML = '<button class="x" onclick="closeAll()">×</button><div class="info"><h2>Аукцион завершён</h2><p class="note">Этот лот уже не доступен. Посмотрите другие на витрине.</p></div>'; return; }
+  const old = $('bidin'), typed = old ? old.value : '', hadFocus = old && document.activeElement === old;
+  const ph = l.photos || [];
+  const minBid = (l.top_bid || 0) + 1000;
+  const main = ph[curPhoto] ? `<img src="${photoUrl(ph[curPhoto])}" alt="">` : '📱';
+  const thumbs = ph.length > 1 ? `<div class="thumbs">${ph.map((p, i) => `<img src="${photoUrl(p)}" class="${i === curPhoto ? 'on' : ''}" data-ph="${i}" alt="">`).join('')}</div>` : '';
+  let action;
+  if (l.is_mine) action = '<div class="note">Это ваш лот. Покупатели пишут вам во вкладке «Сообщения».</div>';
+  else if (!user) action = '<button class="btn block" onclick="openAuth()">Войдите, чтобы сделать ставку</button>';
+  else if (!profile) action = `<div class="note" style="margin-top:0"><b>Последний шаг.</b> Укажите имя и телефон. Телефон увидит продавец только если вы выиграете лот.</div>
+      <input class="in" id="pn" placeholder="Ваше имя" style="margin-top:.6rem"><input class="in" id="pp" placeholder="Телефон / WhatsApp" inputmode="tel">
+      <button class="btn block" id="psave" onclick="saveProfile()">Сохранить и продолжить</button>`;
+  else action = `<div class="bidrow"><input class="in" style="margin:0" type="number" step="1000" min="${minBid}" id="bidin" placeholder="от ${minBid.toLocaleString('ru-KZ')} ₸"><button class="btn" onclick="bidNow(${minBid})">Сделать ставку</button></div>`;
+  sh.innerHTML = `<button class="x" onclick="closeAll()" aria-label="Закрыть">×</button>
+    <div class="gal"><div class="main">${main}</div>${thumbs}</div>
+    <div class="info">
+      <h2>${esc(l.device)}</h2>
+      <span class="tag">${esc(l.condition || 'Состояние не указано')}</span>${l.estimate_min ? `<span class="tag">Оценка сайта ${money(l.estimate_min)} – ${money(l.estimate_max)}</span>` : ''}
+      ${l.comment ? `<p class="note" style="color:var(--text);font-size:.9rem">${esc(l.comment)}</p>` : ''}
+      <div class="big">${l.top_bid ? money(l.top_bid) : 'Нет ставок'}</div>
+      <div class="timer" id="ltimer">⏱ осталось ${fmt(new Date(l.auction_ends_at) - Date.now())}</div>
+      <div class="note" style="margin-top:.2rem">${l.bids_count} ${plural(l.bids_count)}${l.i_am_leader ? ' · <b style="color:var(--green)">вы лидируете</b>' : l.my_bid ? ' · <b style="color:var(--red)">вашу ставку ' + money(l.my_bid) + ' перебили</b>' : ''}</div>
+      <div class="sell"><div class="av">${esc(l.seller_name.charAt(0).toUpperCase())}</div><div><b>${esc(l.seller_name)}</b><div class="note" style="margin:0">Продавец · контакты после победы</div></div></div>
+      ${action}
+      <div class="msg" id="bmsg"></div>
+      <div class="actions">
+        ${l.is_mine ? '' : `<button class="btn ghost" onclick="writeSeller()">💬 Написать продавцу</button>`}
+        <button class="btn ghost" data-fav="${esc(l.id)}">${favs.has(l.id) ? '♥ В избранном' : '♡ В избранное'}</button>
+      </div>
+      <div class="note">Встречайтесь в людном месте, проверяйте IMEI и состояние телефона. Деньги отдавайте после проверки.</div>
+    </div>`;
+  const ni = $('bidin');
+  if (ni && typed) { ni.value = typed; if (hadFocus) ni.focus(); }
+}
+
+async function bidNow(minBid) {
+  const inp = $('bidin'), amount = parseInt(inp.value || minBid, 10);
+  if (!confirm('Подтвердите ставку ' + money(amount))) return;
+  const { error } = await sb.rpc('place_bid', { p_id: curLot, p_amount: amount });
+  if (error) { setMsg($('bmsg'), /подписк/i.test(error.message) ? 'Нужна подписка скупщика. Напишите в WhatsApp +7 707 295-08-65.' : error.message); return; }
+  inp.value = '';
+  await loadLots();
+  setMsg($('bmsg'), 'Ставка принята!', true);
+}
+async function saveProfile() {
+  const name = $('pn').value.trim(), phone = $('pp').value.trim();
+  if (!name || !phone) return setMsg($('bmsg'), 'Укажите имя и телефон');
+  $('psave').disabled = true;
+  const { error } = await sb.from('buyers').insert({ user_id: user.id, name, phone, company: null });
+  if (error) { $('psave').disabled = false; return setMsg($('bmsg'), 'Ошибка: ' + error.message); }
+  await loadProfile(); renderSheet();
+}
+
+/* ───────── избранное ───────── */
+async function toggleFav(id) {
+  if (!user) return openAuth();
+  const on = favs.has(id);
+  on ? favs.delete(id) : favs.add(id);
+  renderAll();
+  const { error } = on ? await sb.from('favorites').delete().eq('user_id', user.id).eq('lot_id', id)
+                       : await sb.from('favorites').insert({ user_id: user.id, lot_id: id });
+  if (error) { on ? favs.add(id) : favs.delete(id); renderAll(); }
+}
+
+/* ───────── чат ───────── */
+function writeSeller() {
+  if (!user) return openAuth();
+  const l = lots.find(x => x.id === curLot); if (!l) return;
+  const ex = threads.find(t => t.lot_id === l.id && t.buyer_id === user.id);
+  curThread = ex || { lot_id: l.id, buyer_id: user.id, device: l.device, photo: (l.photos || [])[0] || null, other_name: l.seller_name, i_am_seller: false, active: true };
+  closeAll(); go('chats'); openConv();
+}
+async function loadThreads() {
+  if (!user) { threads = []; setDot(0); return; }
+  const { data } = await sb.rpc('get_threads');
+  threads = data || [];
+  setDot(threads.reduce((s, t) => s + (t.unread || 0), 0));
+  if (view === 'chats') renderChats();
+}
+function setDot(n) { const d = $('dot'); d.hidden = !n; d.textContent = n; }
+
+function renderChats() {
+  const box = $('chatbox');
+  if (!user) { box.innerHTML = '<div class="empty">Войдите, чтобы переписываться с продавцами и покупателями.<br><button class="btn" onclick="openAuth()">Войти</button></div>'; return; }
+  if (!threads.length && !curThread) { box.innerHTML = '<div class="empty">Диалогов пока нет. Откройте лот и нажмите «Написать продавцу».</div>'; return; }
+  const list = threads.map((t, i) => `<div class="th ${curThread && curThread.lot_id === t.lot_id && curThread.buyer_id === t.buyer_id ? 'on' : ''}" data-th="${i}">
+    ${t.photo ? `<img src="${photoUrl(t.photo)}" alt="">` : '<div class="ph2">📱</div>'}
+    <div class="t"><b>${esc(t.other_name)} · ${esc(t.device)}</b><span>${esc(t.last_body)}</span></div>${t.unread ? `<span class="u">${t.unread}</span>` : ''}</div>`).join('');
+  const hadConv = $('msgs'), oldMi = $('mi'), typed = oldMi ? oldMi.value : '', focus = oldMi && document.activeElement === oldMi;
+  const keepScroll = hadConv ? hadConv.scrollTop : 0;
+  box.innerHTML = `<div class="chat ${curThread ? 'open' : ''}"><div class="threads">${list || '<div class="th"><div class="t"><span>Нет диалогов</span></div></div>'}</div><div class="conv" id="conv"></div></div>`;
+  if (curThread) {
+    drawConv(!hadConv);
+    if (hadConv) $('msgs').scrollTop = keepScroll;
+    const mi = $('mi'); if (mi && typed) { mi.value = typed; if (focus) mi.focus(); }
+  }
+  else $('conv').innerHTML = '<div class="msgs" style="align-items:center;justify-content:center;color:var(--muted)">Выберите диалог</div>';
+}
+async function openConv() { renderChats(); await loadMsgs(true); }
+function drawConv(scroll) {
+  const t = curThread; if (!t) return;
+  $('conv').innerHTML = `<div class="hd2"><button class="back" onclick="curThread=null;renderChats()">←</button>
+    ${t.photo ? `<img src="${photoUrl(t.photo)}" style="width:40px;height:40px;border-radius:9px;object-fit:cover" alt="">` : ''}
+    <div><b>${esc(t.other_name)}</b><span>${esc(t.device)}${t.active ? '' : ' · аукцион завершён'}</span></div></div>
+    <div class="msgs" id="msgs">${convMsgs.length ? convMsgs.map(m => `<div class="bub ${m.mine ? 'me' : 'them'}">${esc(m.body)}<i>${new Date(m.created_at).toLocaleTimeString('ru-KZ', { hour: '2-digit', minute: '2-digit' })}</i></div>`).join('') : '<div style="color:var(--muted);text-align:center;margin:auto;font-size:.9rem">Напишите первое сообщение</div>'}</div>
+    <div class="send"><input id="mi" placeholder="Сообщение..." maxlength="1000" autocomplete="off"><button class="btn" onclick="sendMsg()">Отправить</button></div>`;
+  const ml = $('msgs'); if (scroll) ml.scrollTop = ml.scrollHeight;
+  const mi = $('mi'); mi.addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+}
+async function loadMsgs(scroll) {
+  if (!curThread || !user) return;
+  const t = curThread;
+  const { data } = await sb.rpc('get_messages', { p_lot: t.lot_id, p_buyer: t.buyer_id });
+  if (curThread !== t) return;
+  const next = data || [];
+  const ml = $('msgs'), near = !ml || ml.scrollHeight - ml.scrollTop - ml.clientHeight < 80;
+  const typed = $('mi') ? $('mi').value : '', focus = $('mi') && document.activeElement === $('mi');
+  if (next.length !== convMsgs.length || scroll) { convMsgs = next; drawConv(scroll || near); const mi = $('mi'); if (mi) { mi.value = typed; if (focus) mi.focus(); } }
+}
+async function sendMsg() {
+  const mi = $('mi'), body = mi.value.trim(); if (!body || !curThread) return;
+  mi.disabled = true;
+  const { error } = await sb.rpc('send_message', { p_lot: curThread.lot_id, p_buyer: curThread.buyer_id, p_body: body });
+  if (error) { mi.disabled = false; alert(error.message); return; }
+  await loadMsgs(true); await loadThreads();
+  const m2 = $('mi'); if (m2) { m2.value = ''; m2.focus(); }
+}
+
+/* ───────── профиль ───────── */
+async function loadWon() { if (!user) { won = []; return; } const { data } = await sb.rpc('get_my_won_lots'); won = data || []; }
+async function renderMe() {
+  const box = $('mebox');
+  if (!user) { box.innerHTML = '<div class="empty">Войдите или зарегистрируйтесь, чтобы делать ставки, писать продавцам и сохранять лоты.<br><button class="btn" onclick="openAuth()">Войти</button></div>'; return; }
+  await loadWon();
+  const mine = lots.filter(l => l.is_mine), bids = lots.filter(l => l.my_bid);
+  box.innerHTML = `<div class="pbox"><div class="row"><span>Email</span><b>${esc(user.email)}</b></div>
+      ${profile ? `<div class="row"><span>Имя</span><b>${esc(profile.name)}</b></div><div class="row"><span>Телефон</span><b>${esc(profile.phone)}</b></div>` : ''}
+      <button class="btn ghost sm" style="margin-top:.6rem" onclick="logout()">Выйти</button></div>
+    <div class="sec">🏆 Выигранные лоты — контакты продавцов</div>
+    ${won.length ? `<div class="grid">${won.map(w => `<div class="card lead" style="cursor:default"><div class="ph">${w.photos && w.photos[0] ? `<img src="${photoUrl(w.photos[0])}" alt="">` : '📱'}</div><div class="cb">
+        <div class="price">${money(w.amount)}</div><div class="ttl">${esc(w.device)}</div>
+        <div class="contact">👤 ${esc(w.client_name)}<br>📞 <a href="tel:${esc(w.client_phone)}">${esc(w.client_phone)}</a><br><a target="_blank" rel="noopener" href="https://wa.me/${esc(String(w.client_phone).replace(/\D/g, ''))}">Написать в WhatsApp</a><br>📍 ${esc(w.client_address || 'адрес не указан')}</div></div></div>`).join('')}</div>` : '<div class="empty">Пока нет выигранных лотов</div>'}
+    <div class="sec">Мои ставки</div>${bids.length ? `<div class="grid">${filtered(bids).map(cardHtml).join('')}</div>` : '<div class="empty">Активных ставок нет</div>'}
+    <div class="sec">Мои лоты</div>${mine.length ? `<div class="grid">${mine.map(cardHtml).join('')}</div>` : '<div class="empty">Вы пока ничего не выставляли.<br><a class="btn" href="/#tradein">Продать телефон</a></div>'}`;
+}
+
+/* ───────── вход ───────── */
+function openAuth() {
+  $('modal').innerHTML = `<button class="x" onclick="closeAll()" aria-label="Закрыть">×</button><h2>Вход в маркет</h2>
+    <div class="tabs2"><button id="t-login" class="on" onclick="authTab('login')">Вход</button><button id="t-reg" onclick="authTab('reg')">Регистрация</button></div>
+    <div class="msg" id="amsg"></div>
+    <input class="in" type="email" id="ae" placeholder="Email" autocomplete="email">
+    <input class="in" type="password" id="ap" placeholder="Пароль (мин. 6 символов)" autocomplete="current-password">
+    <button class="btn block" id="ab" onclick="doAuth()">Войти</button>`;
+  authMode = 'login'; $('modal').hidden = false; $('ov').classList.add('show');
+}
+function authTab(t) {
+  authMode = t;
+  $('t-login').classList.toggle('on', t === 'login'); $('t-reg').classList.toggle('on', t === 'reg');
+  $('ab').textContent = t === 'login' ? 'Войти' : 'Зарегистрироваться'; $('amsg').className = 'msg';
+}
+async function doAuth() {
+  const email = $('ae').value.trim(), password = $('ap').value;
+  if (!email || password.length < 6) return setMsg($('amsg'), 'Введите email и пароль (мин. 6 символов)');
+  $('ab').disabled = true;
+  const { data, error } = authMode === 'login' ? await sb.auth.signInWithPassword({ email, password })
+    : await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + '/market.html' } });
+  $('ab').disabled = false;
+  if (error) return setMsg($('amsg'), authMode === 'login' ? 'Неверный email или пароль' : error.message);
+  if (authMode === 'reg' && !data.session) return setMsg($('amsg'), 'Проверьте почту и подтвердите email, затем войдите.', true);
+  $('modal').hidden = true; if (!curLot) $('ov').classList.remove('show');
+}
+async function logout() { await sb.auth.signOut(); }
+
+async function loadProfile() {
+  if (!user) { profile = null; return; }
+  const { data } = await sb.from('buyers').select('*').eq('user_id', user.id).maybeSingle();
+  profile = data;
+}
+async function loadFavs() {
+  if (!user) { favs = new Set(); return; }
+  const { data } = await sb.from('favorites').select('lot_id').eq('user_id', user.id);
+  favs = new Set((data || []).map(r => r.lot_id));
+}
+async function onUser() {
+  await Promise.all([loadProfile(), loadFavs(), loadLots(), loadThreads()]);
+  if (view === 'chats') renderChats();
+}
+
+/* ───────── навигация и события ───────── */
+function go(v) {
+  view = v;
+  ['feed', 'fav', 'chats', 'me'].forEach(x => $('v-' + x).hidden = x !== v);
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
+  if (v === 'chats') { renderChats(); loadThreads(); }
+  else renderAll();
+  window.scrollTo(0, 0);
+}
+$('chips').innerHTML = BRANDS.map(([k, n]) => `<button class="chip ${k === 'all' ? 'on' : ''}" data-b="${k}">${n}</button>`).join('');
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-b]'); if (!b) return;
+  brand = b.dataset.b;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+  renderAll();
+});
+$('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); if (view !== 'feed' && view !== 'fav') go('feed'); else renderAll(); });
+$('sort').addEventListener('change', e => { sortBy = e.target.value; renderAll(); });
+$('nav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { if (b.dataset.go === 'chats' && !curThread) curThread = null; go(b.dataset.go); } });
+$('ov').addEventListener('click', closeAll);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-fav]');
+  if (f) { e.stopPropagation(); toggleFav(f.dataset.fav); return; }
+  const p = e.target.closest('[data-ph]');
+  if (p) { curPhoto = +p.dataset.ph; renderSheet(); return; }
+  const c = e.target.closest('[data-open]');
+  if (c) { openLot(c.dataset.open); return; }
+  const th = e.target.closest('[data-th]');
+  if (th) { curThread = threads[+th.dataset.th]; convMsgs = []; openConv(); }
+});
+
+let started = false;
+sb.auth.onAuthStateChange((event, session) => {
+  const nu = session?.user || null;
+  if (started && nu?.id === user?.id) return;
+  started = true; user = nu;
+  if (!nu) { curThread = null; convMsgs = []; }
+  setTimeout(onUser, 0);
+});
+setInterval(tick, 1000);
+setInterval(() => { if (user && view === 'chats' && curThread) loadMsgs(false); }, 5000);
+setInterval(() => { if (user) loadThreads(); }, 20000);
+loadLots().then(() => { const id = new URLSearchParams(location.search).get('lot'); if (id && lots.some(l => l.id === id)) openLot(id); });
+if (location.hash === '#chats') go('chats');
+</script>
+</body>
+</html>
