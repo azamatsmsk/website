@@ -50,6 +50,8 @@ nav ul{list-style:none;display:flex;gap:2rem}
 nav ul a{color:var(--text2);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s}
 nav ul a:hover{color:var(--red)}
 .nav-right{display:flex;align-items:center;gap:.8rem}
+.lang-btn{background:#fff;border:1.5px solid var(--border);border-radius:99px;padding:.38rem .75rem;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--text2);cursor:pointer;font-family:inherit}
+.lang-btn:hover{border-color:var(--red);color:var(--red)}
 
 /* BUTTONS */
 .btn{display:inline-block;padding:.75rem 1.8rem;border-radius:var(--radius-sm);font-family:var(--font-head);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
@@ -476,6 +478,7 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
     <li><a href="market.html" style="color:var(--red);font-weight:600">Маркет 📱</a></li>
   </ul>
   <div class="nav-right">
+    <button class="lang-btn" id="lang-btn" type="button" title="English" aria-label="Language">EN</button>
     <div id="nav-guest" style="display:flex;gap:.6rem;align-items:center">
       <button class="btn btn-ghost btn-sm" onclick="openAuth('login')" type="button">Войти</button>
       <div style="position:relative">
@@ -1724,7 +1727,7 @@ async function submitTradeIn() {
   const opt = select.options[select.selectedIndex];
   const min = Math.round(parseInt(opt.dataset.min) * tiSelectedMult / 1000) * 1000;
   const max = Math.round(parseInt(opt.dataset.max) * tiSelectedMult / 1000) * 1000;
-  const condition = document.querySelector('.condition-btn.active')?.textContent.trim() || '';
+  const condition = (document.querySelector('.condition-btn.active')?.dataset.ru || document.querySelector('.condition-btn.active')?.textContent.trim() || '');
 
   const btn = document.getElementById('btn-ti');
   btn.disabled = true;
@@ -1837,12 +1840,12 @@ function chatSelect(msg) {
   setTimeout(() => {
     let reply = '';
     let waLink = '';
-    if (msg.includes('вызвать') || msg.includes('мастера')) {
+    if (/вызвать|мастера|call|technician|master/i.test(msg)) {
       reply = 'Отлично! Оставьте заявку на сайте или напишите нам в WhatsApp — мастер приедет за 30 минут 🚗';
       waLink = 'Написать в WhatsApp →';
-    } else if (msg.includes('стоимость') || msg.includes('цена')) {
+    } else if (/стоимость|цена|price|cost|how much/i.test(msg)) {
       reply = 'Воспользуйтесь нашим калькулятором ↑ или напишите модель телефона и проблему — скажем цену сразу!';
-    } else if (msg.includes('статус') || msg.includes('заявки')) {
+    } else if (/статус|заявки|status|track|request/i.test(msg)) {
       reply = 'Введите номер вашей заявки в разделе "Статус" на сайте или войдите в личный кабинет.';
     } else {
       reply = 'Спасибо за обращение! Напишите нам в WhatsApp — ответим быстро 📱';
@@ -2019,5 +2022,6 @@ document.getElementById('track-input').addEventListener('keydown', e => { if(e.k
   </div>
 </div>
 
+<script src="i18n.js"></script>
 </body>
 </html>
