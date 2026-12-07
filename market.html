@@ -292,6 +292,8 @@ async function loadLots() {
   if (error) { if (!lots.length) $('grid').innerHTML = '<div class="empty" style="grid-column:1/-1">Не удалось загрузить лоты. Обновите страницу.</div>'; return; }
   lots = data || [];
   renderAll();
+  const hm = location.hash.match(/^#lot=(.+)$/);
+  if (hm && !window._hOpened && lots.some(l => l.id === hm[1])) { window._hOpened = 1; openLot(hm[1]); }
 }
 function tick() {
   let ended = false;

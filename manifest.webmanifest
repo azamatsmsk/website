@@ -2,7 +2,7 @@
   "name": "Тез-Тез Жөнде — ремонт телефонов",
   "short_name": "Тез-Тез",
   "description": "Выездной ремонт телефонов в Астане, скупка и маркет б/у",
-  "start_url": "/?source=pwa",
+  "start_url": "/app?source=pwa",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",

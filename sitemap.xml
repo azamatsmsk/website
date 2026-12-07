@@ -8,6 +8,7 @@
   <url><loc>https://tez-tez-jonde.com/baykonyur</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tez-tez-jonde.com/saryarka</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tez-tez-jonde.com/almaty</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tez-tez-jonde.com/app</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tez-tez-jonde.com/market</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://tez-tez-jonde.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
