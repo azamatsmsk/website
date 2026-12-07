@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Тез-Тез Жөнде",
+    "slug": "tez-tez-zhonde",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#ffffff",
+    "ios": { "bundleIdentifier": "com.teztezjonde.app", "supportsTablet": false },
+    "android": { "package": "com.teztezjonde.app" }
+  }
+}
