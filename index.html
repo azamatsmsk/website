@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://tez-tez-jonde.com/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3a7ca5">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Тез-Тез">
 <title>Тез-Тез Жөнде — Ремонт телефонов с выездом в Астане</title>
 <meta name="description" content="Выездной ремонт телефонов в Астане. Мастер приедет за 30 минут. Бесплатная диагностика, гарантия 12 месяцев. iPhone, Samsung, Xiaomi и другие.">
 <meta property="og:title" content="Тез-Тез Жөнде — Ремонт телефонов с выездом в Астане">
@@ -1913,5 +1918,6 @@ document.getElementById('track-input').addEventListener('keydown', e => { if(e.k
 </div>
 
 <script src="i18n.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
 </body>
 </html>

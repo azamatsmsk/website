@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://tez-tez-jonde.com/market">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3a7ca5">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Тез-Тез">
 <title>Маркет б/у телефонов — Тез-Тез Жөнде</title>
 <meta name="description" content="Б/у телефоны от владельцев в Астане: делайте ставки, пишите продавцу, сохраняйте в избранное.">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
@@ -543,5 +548,6 @@ setInterval(() => { if (user) loadThreads(); }, 20000);
 loadLots().then(() => { const id = new URLSearchParams(location.search).get('lot'); if (id && lots.some(l => l.id === id)) openLot(id); });
 if (location.hash === '#chats') go('chats');
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
 </body>
 </html>
