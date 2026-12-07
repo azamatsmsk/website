@@ -1,0 +1,7 @@
+{
+  "appId": "com.teztezjonde.app",
+  "appName": "Тез-Тез Жөнде",
+  "webDir": "www",
+  "ios": { "contentInset": "always", "backgroundColor": "#ffffff" },
+  "server": { "allowNavigation": ["tez-tez-jonde.com", "*.supabase.co", "cdn.jsdelivr.net"] }
+}
