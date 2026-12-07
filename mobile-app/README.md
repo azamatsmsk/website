@@ -15,3 +15,16 @@
 
 Приложение открывает сайт https://tez-tez-jonde.com/ внутри нативной оболочки, поэтому все обновления сайта видны сразу, без переустановки.
 Для App Store потом: `npx eas build -p ios` (нужен аккаунт Apple Developer).
+
+## Сборка для телефона и магазинов (EAS)
+Нужен бесплатный аккаунт на https://expo.dev.
+```
+npm install -g eas-cli
+eas login
+eas build:configure                      # один раз
+eas build -p android --profile preview   # APK: ссылка на скачивание, ставится прямо на Android
+eas build -p android --profile production  # AAB для Google Play ($25 разово)
+eas build -p ios --profile production      # для App Store (Apple Developer, $99/год)
+eas submit -p ios      # / -p android — отправка в магазин
+```
+Приложение открывает https://tez-tez-jonde.com/app внутри оболочки.
