@@ -55,6 +55,8 @@ nav button span,nav a span{display:block;font-size:1.3rem;line-height:1.2}
 nav .on{color:var(--ink);font-weight:700}
 nav .plus span{background:var(--y);color:#000;width:46px;height:34px;border-radius:12px;margin:-2px auto 0;display:grid;place-items:center;font-weight:700}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
 <div class="top">
@@ -169,6 +171,13 @@ sb.auth.onAuthStateChange((_,s)=>{user=s?s.user:null;if(!$('v-me').hidden)render
 sb.auth.getSession().then(({data})=>{user=data.session?data.session.user:null});
 load();setInterval(load,30000);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script>
+<script>
+addEventListener('load',()=>{ if(!window.gsap||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  gsap.from('.tile',{y:20,opacity:0,duration:.5,stagger:.07,ease:'power2.out'});
+  gsap.from('.promo',{scale:.96,opacity:0,duration:.5,delay:.25,ease:'back.out(1.4)'});
+  new MutationObserver(m=>{const n=[...document.querySelectorAll('#g-home .card:not(.an),#g-list .card:not(.an)')];n.forEach(c=>c.classList.add('an'));if(n.length)gsap.from(n,{y:18,opacity:0,duration:.4,stagger:.05,clearProps:'all'});}).observe(document.querySelector('main'),{childList:true,subtree:true});
+});
 </script>
 </body>
 </html>

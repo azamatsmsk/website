@@ -465,7 +465,10 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
 .notif-card{background:linear-gradient(135deg,#e3f2fd,#f3e5f5);border:1.5px solid #c5cae9;border-radius:var(--radius);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start}
 .notif-icon{font-size:2rem;flex-shrink:0}
 
+.gsap-on .hero-badge,.gsap-on .hero-title,.gsap-on .hero-sub,.gsap-on .hero-actions,.gsap-on .hero-stats,.gsap-on .hero-visual{animation:none}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
 
@@ -1919,5 +1922,17 @@ document.getElementById('track-input').addEventListener('keydown', e => { if(e.k
 
 <script src="i18n.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
+<script>
+addEventListener('load',()=>{ if(!window.gsap||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  document.documentElement.classList.add('gsap-on');
+  if(window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.hero-badge,.hero-title,.hero-sub,.hero-actions,.hero-stats',{y:28,opacity:0,duration:.7,ease:'power3.out',stagger:.12});
+  if(document.querySelector('.hero-visual')){
+    gsap.from('.hero-visual',{x:40,opacity:0,duration:.9,ease:'power3.out',delay:.15});
+    gsap.to('.hero-visual',{y:-10,duration:2.4,ease:'sine.inOut',yoyo:true,repeat:-1});
+    if(window.ScrollTrigger) gsap.to('.hero-visual',{scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true},yPercent:12,ease:'none'});
+  }
+});
+</script>
 </body>
 </html>
