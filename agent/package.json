@@ -1,0 +1,1 @@
+{ "name": "tez-tez-sales-agent", "private": true, "type": "module", "scripts": { "dry": "DRY_RUN=1 node run.js", "run": "DRY_RUN=0 node run.js" } }
