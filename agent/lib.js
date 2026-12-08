@@ -40,7 +40,7 @@ export async function writeEmail(lead, step = 1) {
   if (!env('ANTHROPIC_API_KEY')) return { subject: 'Ремонт телефонов сотрудников на месте', body: `Здравствуйте! Мы — Тез-Тез Жөнде, выездной ремонт телефонов в Астане. Мастер приезжает на место за ~30 минут, диагностика бесплатная, на ремонт даём гарантию. Если у ${lead.name} бывают сломанные телефоны у сотрудников — ответьте на это письмо, договоримся.` };
   const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
     headers: { 'x-api-key': env('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: env('CLAUDE_MODEL', 'claude-sonnet-4-5'), max_tokens: 500, messages: [{ role: 'user', content: prompt }] }) });
+    body: JSON.stringify({ model: env('CLAUDE_MODEL', 'claude-sonnet-5-5'), max_tokens: 500, messages: [{ role: 'user', content: prompt }] }) });
   if (!r.ok) throw new Error('Claude ' + r.status);
   const t = (await r.json()).content?.[0]?.text || '';
   const j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
