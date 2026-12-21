@@ -467,6 +467,37 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
 
 .gsap-on .hero-badge,.gsap-on .hero-title,.gsap-on .hero-sub,.gsap-on .hero-actions,.gsap-on .hero-stats,.gsap-on .hero-visual{animation:none}
 .lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+
+/* ===== Мобильная версия ===== */
+.mburger{display:none;width:44px;height:44px;border:1.5px solid var(--border);border-radius:12px;background:#fff;align-items:center;justify-content:center;font-size:1.4rem;color:var(--text);cursor:pointer;flex-shrink:0}
+.mbar{display:none}
+#mnav{position:fixed;inset:0;z-index:2000;background:#fff;display:none;flex-direction:column;padding:calc(1rem + env(safe-area-inset-top)) 1.2rem 1.5rem;overflow-y:auto}
+#mnav.open{display:flex}
+#mnav .mn-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+#mnav .mn-close{width:44px;height:44px;border:1.5px solid var(--border);border-radius:12px;background:#fff;font-size:1.3rem}
+#mnav a.mn-link{display:flex;align-items:center;min-height:52px;font-size:1.1rem;font-weight:600;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)}
+#mnav .mn-actions{display:grid;gap:.7rem;margin-top:1.2rem}
+#mnav .mn-actions button,#mnav .mn-actions a{min-height:52px;border-radius:14px;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;border:1.5px solid var(--border);background:#fff;color:var(--text);font-family:inherit}
+#mnav .mn-actions .primary{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:900px){
+  .mburger{display:inline-flex}
+  nav{padding-left:1rem;padding-right:1rem}
+  #nav-guest{display:none!important}
+  .nav-right{gap:.5rem}
+  .lang-btn{min-height:44px;min-width:44px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1000;gap:.6rem;background:#fff;border-top:1px solid var(--border);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+  .mbar a{flex:1;min-height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:.4rem;font-weight:700;font-size:.95rem;text-decoration:none;font-family:inherit}
+  .mbar .m-main{flex:2;background:var(--red);color:#fff}
+  .mbar .m-call{background:#fff;color:var(--text);border:1.5px solid var(--border)}
+  .mbar .m-wa{background:#25d366;color:#fff}
+  .wa-btn{display:none}
+  .chat-toggle-btn{right:1rem;bottom:calc(88px + env(safe-area-inset-bottom))}
+  footer a{display:inline-block;padding:.45rem 0}
+  .hero-actions .btn,.btn-full{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+  input,select,textarea{font-size:16px!important}
+  p,li,td,label,.pc-desc{font-size:max(1em,14px)}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -517,8 +548,31 @@ footer{background:var(--bg2);color:var(--text);padding:3rem 5vw 2rem;border-top:
         <button onclick="signOut()" style="display:block;width:100%;text-align:left;background:none;border:none;color:var(--red);font-family:var(--font-body);font-size:.88rem;padding:.6rem .8rem;border-radius:8px;cursor:pointer">🚪 Выйти</button>
       </div>
     </div>
+    <button class="mburger" id="mburger" type="button" aria-label="Меню" aria-expanded="false">☰</button>
   </div>
 </nav>
+<div id="mnav" role="dialog" aria-modal="true" aria-label="Меню">
+  <div class="mn-top"><a class="logo" href="#"><span>Тез-Тез</span> Жөнде</a><button class="mn-close" id="mn-close" type="button" aria-label="Закрыть">✕</button></div>
+  <a class="mn-link" href="#services">Услуги</a>
+  <a class="mn-link" href="#how">Как работает</a>
+  <a class="mn-link" href="#reviews">Отзывы</a>
+  <a class="mn-link" href="#tracker">Статус заявки</a>
+  <a class="mn-link" href="#tradein">Сдать телефон</a>
+  <a class="mn-link" href="market.html">Маркет 📱</a>
+  <a class="mn-link" href="#faq">FAQ</a>
+  <a class="mn-link" href="#contact">Контакты</a>
+  <a class="mn-link" href="master.html">Мастерам 🔧</a>
+  <div class="mn-actions">
+    <a class="primary" href="app.html">📲 Открыть мобильное приложение</a>
+    <button type="button" id="mn-login">Войти</button>
+    <button type="button" id="mn-reg">Регистрация клиента</button>
+  </div>
+</div>
+<div class="mbar">
+  <a class="m-main" href="#contact">Вызвать мастера</a>
+  <a class="m-call" href="tel:+77072950865" aria-label="Позвонить">📞</a>
+  <a class="m-wa" href="https://wa.me/77072950865?text=Здравствуйте!%20Хочу%20вызвать%20мастера" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+</div>
 
 <!-- AUTH MODAL -->
 <div class="modal-overlay" id="auth-modal">
@@ -1943,6 +1997,17 @@ addEventListener('load',()=>{ if(!window.Lenis||matchMedia('(prefers-reduced-mot
   if(window.gsap&&window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
   else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);}
 });
+</script>
+<script>
+(function(){
+  var m=document.getElementById('mnav'),b=document.getElementById('mburger');if(!m||!b)return;
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';try{if(window.lenis)o?lenis.stop():lenis.start()}catch(e){}}
+  b.onclick=function(){set(true)};document.getElementById('mn-close').onclick=function(){set(false)};
+  m.addEventListener('click',function(e){if(e.target.closest('a.mn-link'))set(false)});
+  var l=document.getElementById('mn-login'),r=document.getElementById('mn-reg');
+  l.onclick=function(){set(false);openAuth('login')};r.onclick=function(){set(false);openAuth('register')};
+  addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
 </script>
 </body>
 </html>
