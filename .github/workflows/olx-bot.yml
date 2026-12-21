@@ -1,0 +1,18 @@
+name: OLX bot
+on:
+  schedule: [{ cron: '*/15 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: olx-bot
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node olx-bot/bot.js
+        env: { TG_TOKEN: '${{ secrets.OLX_TG_TOKEN }}', TG_CHAT: '${{ secrets.TG_CHAT }}' }
+      - run: |
+          git config user.name "olx-bot"; git config user.email "bot@users.noreply.github.com"
+          git add olx-bot/seen.json && (git diff --cached --quiet || (git commit -m "olx: seen" && git push))
